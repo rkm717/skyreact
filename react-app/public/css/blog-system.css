@@ -1,0 +1,1094 @@
+/*
+ * Blog system: generated listing (blog.html) and the master article template
+ * (blog/<slug>.html). Loaded after blog.css and site-consistency.css.
+ * Components and values come from blog.css (cards, category buttons, subscribe
+ * card, mountain CTA), style.css (form fields, tokens) and the legal pages'
+ * long-form text scale (privacy-terms.css). See BLOG_SYSTEM.md.
+ */
+
+/* ---------- Shared: container alignment ---------- */
+
+/* site-consistency.css pins the blog wrapper at 85.25%; follow the global .container
+   steps (style.css) so blog content lines up with the header logo at every width. */
+@media (max-width: 1250px) {
+  body.site-consistency .sv-blog .blog-container {
+    width: 88%;
+  }
+}
+
+@media (max-width: 780px) {
+  body.site-consistency .sv-blog .blog-container {
+    width: 89%;
+  }
+}
+
+@media (max-width: 520px) {
+  body.site-consistency .sv-blog .blog-container {
+    width: 88%;
+  }
+}
+
+/* ---------- Shared: sidebar text sizes ---------- */
+
+/* Category buttons/links (listing sidebar, detail left rail) and the Stay Informed copy
+   use the site body minimum (13px; DESIGN_SYSTEM.md body token) instead of 11–12px. */
+.sv-blog .category,
+.sv-blog .category-more summary {
+  font-size: clamp(13px, 0.89vw, 15px) !important;
+}
+
+.sv-blog .blog-sidebar .subscribe-card p {
+  font-size: clamp(13px, 0.89vw, 15px);
+}
+
+/* ---------- Shared: search ---------- */
+
+.sv-blog .blog-search {
+  display: flex;
+  align-items: stretch;
+  min-height: 46px;
+  border: 1px solid #d4d8df;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.sv-blog .blog-search:focus-within {
+  border-color: var(--color-primary, #006fdc);
+  box-shadow: 0 0 0 2.5px rgba(0, 99, 188, 0.18);
+}
+
+.sv-blog .blog-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--sv-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.sv-blog .blog-search input:focus {
+  outline: none;
+}
+
+.sv-blog .blog-search input::placeholder {
+  color: #7a7e85;
+}
+
+.sv-blog .blog-search button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  border: 0;
+  background: var(--sv-blue);
+  color: #fff;
+  transition: background 0.15s;
+}
+
+.sv-blog .blog-search button:hover {
+  background: #0063c6;
+}
+
+.sv-blog .blog-search button:focus-visible {
+  outline-offset: -4px;
+  outline-color: #fff;
+}
+
+.sv-blog .blog-search svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Listing: sidebar ---------- */
+
+.sv-blog .blog-sidebar .blog-search {
+  margin: 5px 0 28px;
+}
+
+.sv-blog .category-more {
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-blog .category-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--sv-blue);
+  font-weight: 600;
+}
+
+.sv-blog .category-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.sv-blog .category-more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s;
+}
+
+.sv-blog .category-more[open] summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.sv-blog .category-more summary:focus-visible {
+  outline: 3px solid var(--sv-cyan);
+  outline-offset: 5px;
+}
+
+.sv-blog .category-more-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sv-blog .category-more-list .category {
+  width: 100%;
+}
+
+/* ---------- Listing: cards ---------- */
+
+.sv-blog .article-image,
+.sv-blog .featured-image {
+  display: block;
+}
+
+.sv-blog .article-image img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  transform: none;
+  left: auto;
+  top: auto;
+  transition: transform 0.3s;
+}
+
+.sv-blog .article-card:hover .article-image img {
+  transform: scale(1.03);
+}
+
+.sv-blog .article-copy h3 a,
+.sv-blog .featured-copy h2 a {
+  transition: color 0.15s;
+}
+
+.sv-blog .article-copy h3 a:hover {
+  color: var(--sv-blue);
+}
+
+.sv-blog .featured-copy h2 a:hover {
+  color: var(--sv-cyan);
+}
+
+.sv-blog .search-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: -8px 0 28px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #eaf4ff;
+  color: var(--sv-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Cards past the first page stay visible when scripts are unavailable */
+.sv-blog .article-grid:not(.is-paged) .article-card[hidden] {
+  display: flex !important;
+}
+
+.sv-blog .load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 3.4vw, 64px);
+}
+
+.sv-blog .load-more {
+  border: 0;
+  min-height: 48px;
+  padding-inline: 28px;
+}
+
+.sv-blog .load-more[hidden] {
+  display: none !important;
+}
+
+/* The 2-column tablet grid lets the final odd card span the row (blog.css uses
+   :last-child, which is a hidden card once the grid is paged). */
+@media (max-width: 1100px) {
+  .sv-blog .article-grid .article-card:last-child {
+    grid-column: span 1;
+  }
+
+  .sv-blog .article-grid .article-card.is-row-end {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Listing at 701–860px: beside the 190px sidebar, two cards would be ~230px wide
+   (titles wrapping to 5–6 lines), so the grid shows one card per row. */
+@media (min-width: 701px) and (max-width: 860px) {
+  .sv-blog .blog-content .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sv-blog .blog-content .article-grid .article-card,
+  .sv-blog .blog-content .article-grid .article-card.is-row-end {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .sv-blog .article-grid .article-card:last-child,
+  .sv-blog .article-grid .article-card.is-row-end {
+    grid-column: 1;
+  }
+
+  .sv-blog .category-more {
+    grid-column: 1 / -1;
+  }
+
+  .sv-blog .category-more-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+
+/* ---------- Detail: hero ---------- */
+
+.sv-post .blog-hero {
+  height: auto;
+  min-height: clamp(400px, 29.91vw, 574px);
+  display: flex;
+}
+
+.sv-post .hero-content {
+  height: auto;
+  padding-block: clamp(56px, 4.2vw, 80px);
+}
+
+.sv-post .hero-content .eyebrow {
+  margin-bottom: 16px;
+}
+
+.sv-post .post-categories a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+body.site-consistency main .sv-post .blog-hero h1 {
+  max-width: 62%;
+  font-size: clamp(2.25rem, 3vw, 3.5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.06rem !important;
+}
+
+.sv-post .post-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b5c1cf;
+}
+
+.sv-post .post-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: #6f8296;
+}
+
+.sv-post .post-breadcrumb a,
+.sv-post .post-meta a {
+  color: #fff;
+}
+
+.sv-post .post-breadcrumb a:hover,
+.sv-post .post-meta a:hover {
+  color: var(--sv-cyan);
+}
+
+.sv-post .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 22px !important;
+  font-size: clamp(14px, 0.94vw, 18px);
+  line-height: 1.4;
+  color: #d4dde7;
+}
+
+.sv-post .post-meta-sep {
+  color: var(--sv-cyan);
+}
+
+/* ---------- Detail: three-column grid (left rail | article | sidebar) ---------- */
+
+.sv-post {
+  /* Shared header height (style.css .site-header) + breathing room */
+  --post-sticky-top: calc(clamp(78px, 6.125vw, 118px) + 24px);
+}
+
+.sv-post .post-layout {
+  display: grid;
+  grid-template-columns:
+    clamp(200px, 17.9%, 250px)
+    minmax(0, 1fr)
+    clamp(280px, 24.4%, 320px);
+  grid-template-areas: "rail article sidebar";
+  gap: clamp(32px, 2.8vw, 56px);
+  align-items: start;
+  padding-top: clamp(48px, 3.4vw, 64px);
+}
+
+.sv-post .post-rail {
+  grid-area: rail;
+}
+
+.sv-post .post-article {
+  grid-area: article;
+  min-width: 0;
+}
+
+.sv-post .post-sidebar {
+  grid-area: sidebar;
+}
+
+/* Both side columns stick under the header and scroll internally when taller than the
+   viewport; they stay inside .post-layout, so they stop before Related Articles / CTA / footer. */
+.sv-post .post-rail,
+.sv-post .post-sidebar {
+  position: sticky;
+  top: var(--post-sticky-top);
+  max-height: calc(100vh - var(--post-sticky-top) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c9d3de transparent;
+}
+
+.sv-post .post-sidebar {
+  padding-right: 4px;
+}
+
+.sv-post .post-body :is(h2, h3)[id] {
+  scroll-margin-top: var(--post-sticky-top);
+}
+
+/* ---------- Detail: left rail ---------- */
+
+.sv-post .post-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-right: 4px;
+}
+
+.sv-post .rail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sv-blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.sv-post .rail-back:hover {
+  text-decoration: underline;
+}
+
+body.site-consistency main .sv-post .rail-title {
+  margin-bottom: 12px;
+  color: var(--sv-ink);
+  font-size: clamp(14px, 0.94vw, 18px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.5px !important;
+}
+
+.sv-post .rail-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--sv-border);
+}
+
+.sv-post .rail-toc li a {
+  display: block;
+  margin-left: -2px;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid transparent;
+  color: var(--sv-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.sv-post .rail-toc li a:hover {
+  border-left-color: var(--sv-blue);
+  color: var(--sv-ink);
+}
+
+.sv-blog a.category {
+  display: block;
+}
+
+.sv-post .post-figure {
+  margin: 0 0 clamp(32px, 2.5vw, 44px);
+  border-radius: 16px;
+  aspect-ratio: 16 / 9;
+}
+
+.sv-post .post-figure img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Detail: article body ---------- */
+
+.sv-post .post-body {
+  color: var(--color-body, #455061);
+  font-size: clamp(15px, 0.95vw, 17px);
+  line-height: 1.85;
+}
+
+.sv-post .post-body > * + * {
+  margin-top: 1.15em;
+}
+
+.sv-post .post-body p,
+.sv-post .post-body li {
+  color: inherit;
+}
+
+body.site-consistency main .sv-post .post-body h2 {
+  margin-top: 1.9em;
+  color: var(--sv-ink);
+  font-size: clamp(24px, 1.95vw, 36px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+body.site-consistency main .sv-post .post-body h3 {
+  margin-top: 1.6em;
+  color: var(--sv-ink);
+  font-size: clamp(19px, 1.3vw, 24px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.sv-post .post-body h4 {
+  margin: 1.5em 0 0;
+  color: var(--sv-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sv-post .post-body > :first-child {
+  margin-top: 0;
+}
+
+.sv-post .post-body h2 + *,
+.sv-post .post-body h3 + *,
+.sv-post .post-body h4 + * {
+  margin-top: 0.6em;
+}
+
+.sv-post .post-body ul,
+.sv-post .post-body ol {
+  margin-bottom: 0;
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.sv-post .post-body ol {
+  list-style: decimal;
+}
+
+.sv-post .post-body li + li {
+  margin-top: 0.45em;
+}
+
+.sv-post .post-body li::marker {
+  color: var(--sv-blue);
+  font-weight: 700;
+}
+
+.sv-post .post-body strong {
+  color: var(--sv-ink);
+  font-weight: 700;
+}
+
+.sv-post .post-body a {
+  color: #0075cc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.sv-post .post-body a:hover {
+  color: #0063c6;
+}
+
+.sv-post .post-body blockquote {
+  margin-inline: 0;
+  padding: 4px 0 4px 22px;
+  border-left: 4px solid var(--sv-cyan);
+  color: var(--sv-ink);
+}
+
+.sv-post .post-body figure {
+  margin-inline: 0;
+}
+
+.sv-post .post-body figcaption {
+  margin-top: 8px;
+  color: var(--color-muted, #657487);
+  font-size: 14px;
+}
+
+.sv-post .post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.sv-post .post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.sv-post .post-body th,
+.sv-post .post-body td {
+  padding: 10px 12px;
+  border: 1px solid var(--sv-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---------- Detail: author ---------- */
+
+.sv-post .post-author {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: clamp(40px, 3.4vw, 56px);
+  padding: 28px;
+  border: 1px solid var(--sv-border);
+  border-radius: 16px;
+  background: var(--color-pale, #f4f7fb);
+}
+
+.sv-post .post-author-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.sv-post .post-author-label {
+  color: var(--sv-blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+body.site-consistency main .sv-post .post-author-name {
+  margin-top: 4px;
+  color: var(--sv-ink);
+  font-size: clamp(19px, 1.3vw, 24px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.sv-post .post-author-bio {
+  margin-top: 10px !important;
+  color: var(--color-body, #455061);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.sv-post .post-author .text-link {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* ---------- Detail: previous / next ---------- */
+
+.sv-post .post-pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(32px, 2.8vw, 48px);
+  padding-top: clamp(28px, 2vw, 36px);
+  border-top: 1px solid var(--sv-border);
+}
+
+.sv-post .post-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--sv-border);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sv-post a.post-nav:hover {
+  border-color: #97ccec;
+  background: #f2f7fc;
+}
+
+.sv-post .post-nav-empty {
+  border: 0;
+}
+
+.sv-post .post-nav-next {
+  text-align: right;
+}
+
+.sv-post .post-nav-label {
+  color: var(--sv-blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.sv-post .post-nav-title {
+  color: var(--sv-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(15px, 1vw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- Detail: sidebar ---------- */
+
+.sv-post .post-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sv-post .sidebar-widget {
+  padding: 24px;
+  border: 1px solid var(--sv-border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+body.site-consistency main .sv-post .sidebar-title {
+  margin-bottom: 16px;
+  color: var(--sv-ink);
+  font-size: clamp(16px, 1.05vw, 20px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Share */
+.sv-post .share-list,
+.sv-post .recent-list,
+.sv-post .category-cloud {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-post .share-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sv-post .share-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--sv-border);
+  border-radius: 8px;
+  color: var(--sv-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.sv-post .share-link:hover {
+  border-color: #97ccec;
+  background: #f2f7fc;
+}
+
+.sv-post .share-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-navy, #052740);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Recent posts */
+.sv-post .recent-list li + li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sv-border);
+}
+
+.sv-post .recent-post {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.sv-post .recent-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+.sv-post .recent-thumb img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sv-post .recent-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sv-post .recent-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--sv-ink);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.15s;
+}
+
+.sv-post .recent-post:hover .recent-title {
+  color: var(--sv-blue);
+}
+
+.sv-post .recent-copy time {
+  color: #657487;
+  font-size: 12px;
+}
+
+/* How can we help? (subscribe-card colours; style.css form fields) */
+.sv-post .sidebar-help {
+  border-color: #dce7f1;
+  background: #eaf4ff;
+}
+
+.sv-post .sidebar-help > p {
+  color: #586674;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sv-post .sidebar-help > p + p {
+  margin-top: 8px;
+}
+
+.sv-post .sidebar-help-form {
+  margin-top: 18px;
+}
+
+.sv-post .sidebar-help .form-fields {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.sv-post .sidebar-help .form-field label {
+  font-size: 13px;
+  color: var(--sv-ink);
+}
+
+.sv-post .sidebar-help .form-field input {
+  height: 44px;
+  font-size: 14px;
+}
+
+.sv-post .sidebar-help .form-submit {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+.sv-post .sidebar-help .form-status {
+  background: #fff;
+}
+
+/* Categories: every source category, compact chips */
+.sv-post .category-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sv-post .category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--sv-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sv-muted);
+  font-size: 13px;
+  line-height: 1.25;
+  transition: background 0.15s;
+}
+
+.sv-post .category-chip:hover {
+  background: #f2f7fc;
+}
+
+.sv-post .category-chip.is-current {
+  border-color: var(--sv-navy);
+  background: var(--sv-navy);
+  color: #fff;
+}
+
+.sv-post .category-count {
+  color: #657487;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sv-post .category-chip.is-current .category-count {
+  color: #b5c1cf;
+}
+
+/* ---------- Detail: related ---------- */
+
+.sv-post .related-articles {
+  margin-top: 0;
+  padding-top: clamp(64px, 6vw, 115px);
+  padding-bottom: clamp(64px, 6.9vw, 132px);
+}
+
+/* ---------- Detail: responsive ---------- */
+
+/* 901–1250px: three columns would squeeze the article below ~550px, so the left rail
+   drops below the article and only the right sidebar stays sticky. */
+@media (max-width: 1250px) {
+  .sv-post .post-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas:
+      "article sidebar"
+      "rail sidebar";
+    gap: 40px;
+  }
+
+  .sv-post .post-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* "On This Page" only helps beside the article */
+  .sv-post .rail-toc {
+    display: none;
+  }
+
+  .sv-post .post-rail .category-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .sv-post .blog-hero {
+    height: auto;
+    min-height: 410px;
+  }
+
+  body.site-consistency main .sv-post .blog-hero h1 {
+    max-width: 72%;
+    font-size: clamp(2rem, 4.2vw, 2.875rem) !important;
+  }
+
+  .sv-post .post-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 32px;
+  }
+
+  .sv-post .post-rail .category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sv-post .sidebar-widget {
+    padding: 20px;
+  }
+
+  .sv-post .share-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ≤900px: one column — article, then left-rail content, then sidebar widgets; nothing sticky */
+@media (max-width: 900px) {
+  .sv-post .post-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "article"
+      "rail"
+      "sidebar";
+    gap: 48px;
+  }
+
+  .sv-post .post-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .sv-post .post-rail .category-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sv-post .post-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .sv-post .sidebar-search,
+  .sv-post .sidebar-share,
+  .sv-post .sidebar-categories {
+    grid-column: 1 / -1;
+  }
+
+  .sv-post .share-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .sv-post .blog-hero {
+    height: auto;
+    min-height: 0;
+  }
+
+  .sv-post .hero-content {
+    padding-block: 48px 52px;
+  }
+
+  body.site-consistency main .sv-post .blog-hero h1 {
+    max-width: none;
+    font-size: clamp(1.75rem, 7.4vw, 2.5rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .sv-post .post-breadcrumb ol {
+    margin-bottom: 18px;
+  }
+
+  .sv-post .post-meta {
+    font-size: 14px;
+  }
+
+  .sv-post .post-figure {
+    border-radius: 12px;
+  }
+
+  .sv-post .post-body {
+    font-size: 16px;
+  }
+
+  body.site-consistency main .sv-post .post-body h2 {
+    font-size: 23px !important;
+  }
+
+  body.site-consistency main .sv-post .post-body h3 {
+    font-size: 19px !important;
+  }
+
+  .sv-post .post-author {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .sv-post .post-author-photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .sv-post .post-pagination {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sv-post .post-nav-next {
+    text-align: left;
+  }
+
+  .sv-post .post-nav-empty {
+    display: none;
+  }
+
+  .sv-post .post-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sv-post .post-rail .category-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sv-post .share-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

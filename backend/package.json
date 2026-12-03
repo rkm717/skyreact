@@ -1,0 +1,27 @@
+{
+  "name": "skyview-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API, admin and form email for the SkyView Technology React site (Node.js + MySQL).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "setup-db": "node scripts/setup-db.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=12"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "cors": "2.8.5",
+    "dotenv": "16.0.3",
+    "express": "4.22.3",
+    "express-rate-limit": "5.5.1",
+    "helmet": "4.6.0",
+    "jsonwebtoken": "9.0.2",
+    "multer": "2.5.0",
+    "mysql2": "3.18.2",
+    "nodemailer": "9.1.1"
+  }
+}

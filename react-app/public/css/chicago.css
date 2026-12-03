@@ -1,0 +1,974 @@
+/* ==========================================================================
+   SkyView Technology — Chicago Location Page Stylesheet
+   Inherits design tokens and base components from style.css & locations.css
+   Content source: https://skyviewtechnology.com/chicago/
+   ========================================================================== */
+
+/* 1. Hero Section */
+.chicago-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(520px, 42vw, 700px);
+  display: flex;
+  align-items: center;
+  background-color: #01182e;
+  color: #ffffff;
+}
+
+.chicago-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.chicago-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #01182e 0%,
+    rgba(1, 24, 46, 0.94) 42%,
+    rgba(1, 24, 46, 0.65) 65%,
+    rgba(1, 24, 46, 0.2) 85%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.chicago-hero-content {
+  max-width: 760px;
+  padding-block: clamp(54px, 5.5vw, 92px);
+}
+
+.chicago-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(54, 185, 237, 0.15);
+  border: 1px solid rgba(54, 185, 237, 0.4);
+  color: #36b9ed;
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(10px, 0.8vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  text-decoration: none;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.3;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chicago-location-tag:hover {
+  background: rgba(54, 185, 237, 0.25);
+  border-color: #36b9ed;
+  transform: translateY(-1px);
+}
+
+.chicago-location-tag .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.chicago-hero-content h1 {
+  color: #ffffff;
+  font-size: clamp(38px, 4vw, 70px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.chicago-hero-content h1 .color-cyan {
+  color: var(--color-cyan, #36b9ed);
+}
+
+.chicago-hero-lead {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(20px, 1.6vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e5f3fc;
+  margin-bottom: 16px;
+}
+
+.chicago-hero-content p:not(.chicago-hero-lead) {
+  font-family: var(--font-body, "Open Sans", Arial, sans-serif);
+  font-size: clamp(17px, 1.31vw, 25px);
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 28px;
+  max-width: 95%;
+}
+
+.chicago-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.chicago-hero-reassurance {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 1.8vw, 28px);
+  font-size: clamp(11px, 0.8vw, 14px);
+  color: #c5d6e3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chicago-hero-reassurance li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.chicago-hero-reassurance .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-cyan, #36b9ed);
+}
+
+/* 2. Stats / Key Pillars Ribbon */
+.chicago-stats-ribbon {
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  padding-block: clamp(28px, 2.8vw, 42px);
+  box-shadow: 0 4px 20px #012a410a;
+}
+
+.chicago-stats-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chicago-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.chicago-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.chicago-stat-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--color-ice);
+  border: 1px solid #d5e9f5;
+  flex-shrink: 0;
+}
+
+.chicago-stat-badge img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.chicago-stat-text strong {
+  display: block;
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(14px, 1.05vw, 18px);
+  font-weight: 800;
+  color: var(--color-navy);
+  line-height: 1.15;
+}
+
+.chicago-stat-text span {
+  font-size: clamp(12px, 0.85vw, 14px);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* 3. Team / MSP Differentiation Section */
+.chicago-team-section {
+  padding-block: var(--section-space);
+  background: var(--color-pale);
+}
+
+.chicago-team-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 4.5vw, 76px);
+  /* Image starts level with the copy (eyebrow) instead of centring against it */
+  align-items: start;
+  /* Lets the image area size itself from the grid width (cqi units) */
+  container-type: inline-size;
+}
+
+.chicago-team-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.chicago-team-copy h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  line-height: 1.18;
+  margin-bottom: 22px;
+  letter-spacing: -0.025em;
+}
+
+.chicago-team-copy p {
+  font-size: var(--body-size);
+  color: var(--color-body);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.chicago-team-copy .highlight-callout {
+  padding: 16px 20px;
+  background: #ffffff;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 10px 10px 0;
+  margin-block: 22px 26px;
+  box-shadow: 0 4px 14px #0000000a;
+}
+
+.chicago-team-copy .highlight-callout p {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+}
+
+.chicago-team-copy .highlight-callout span {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.chicago-team-media {
+  position: relative;
+  /* Image area: stretches to the copy's height (never below the photo's natural height),
+     capped at 4:5 so the photo is not cropped to a sliver. Media column = 0.85fr of the grid. */
+  align-self: stretch;
+  max-height: calc((100cqi - clamp(36px, 4.5vw, 76px)) * 0.425 * 1.25);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px #012a4120;
+}
+
+.chicago-team-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 4. Why Choose a Managed Service Provider in Chicago? */
+.chicago-why-section {
+  padding-block: var(--section-space);
+  background: #ffffff;
+}
+
+.chicago-why-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(36px, 4.5vw, 76px);
+  /* Copy and image both start at the top of the row */
+  align-items: start;
+  container-type: inline-size;
+}
+
+.chicago-why-copy h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  line-height: 1.18;
+  margin-bottom: 18px;
+  letter-spacing: -0.025em;
+}
+
+.chicago-why-copy > p {
+  font-size: var(--body-size);
+  color: var(--color-body);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.chicago-why-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chicago-why-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(14px, 0.95vw, 17px);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.chicago-why-features .check-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e1f5fe;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.chicago-why-features .check-badge .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.chicago-suburbs-box {
+  background: var(--color-pale);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(20px, 2.2vw, 32px);
+  margin-top: 26px;
+}
+
+.chicago-suburbs-box h3 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(16px, 1.2vw, 20px);
+  color: var(--color-navy);
+  margin-bottom: 6px;
+}
+
+.chicago-suburbs-box p {
+  font-size: 13px;
+  color: var(--color-muted);
+  margin-bottom: 14px;
+}
+
+.chicago-suburbs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chicago-suburbs-tags span {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #dbe2ea;
+  color: var(--color-navy);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+}
+
+.chicago-why-media {
+  /* Same image-area rule as the team section; media column = 0.95fr of the grid */
+  align-self: stretch;
+  max-height: calc((100cqi - clamp(36px, 4.5vw, 76px)) * 0.475 * 1.25);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px #012a4120;
+}
+
+.chicago-why-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 5. Awards & Recognition Section */
+.chicago-awards-section {
+  padding-block: clamp(48px, 4.2vw, 70px);
+  background: #ffffff;
+  border-block: 1px solid #e6eff7;
+  text-align: center;
+}
+
+.chicago-awards-heading {
+  max-width: 820px;
+  margin-inline: auto;
+  margin-bottom: clamp(32px, 3.2vw, 48px);
+}
+
+.chicago-awards-heading .eyebrow {
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.chicago-awards-heading h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.chicago-awards-heading p {
+  color: var(--color-muted);
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.6;
+}
+
+.chicago-awards-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(28px, 4.2vw, 64px);
+}
+
+.chicago-awards-logos img {
+  max-height: clamp(44px, 4vw, 65px);
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chicago-awards-logos img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* 6. Full Digital Support for Chicago Businesses (Service Cards) */
+.chicago-services-section {
+  padding-block: var(--section-space);
+  background: var(--color-pale);
+}
+
+.chicago-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+  margin-bottom: clamp(36px, 3.8vw, 56px);
+}
+
+.chicago-section-header .eyebrow {
+  margin-bottom: 10px;
+}
+
+.chicago-section-header h2 {
+  font-size: clamp(28px, 2.6vw, 44px);
+  color: var(--color-navy);
+  line-height: 1.18;
+  margin-bottom: 14px;
+  letter-spacing: -0.025em;
+}
+
+.chicago-section-header p {
+  font-size: var(--body-size);
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.chicago-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2vw, 32px);
+}
+
+/* Opt-in five-card variant (Charlotte): a row of three and a row of two, matching the
+   count-aware service-page grids, instead of a lone fifth card */
+.chicago-services-grid-five {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.chicago-services-grid-five > .chicago-service-card {
+  grid-column: span 2;
+}
+
+.chicago-services-grid-five > .chicago-service-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.chicago-service-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(26px, 2.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 18px #012a410a;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chicago-service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.chicago-service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #012a4115;
+}
+
+.chicago-service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.chicago-service-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #f0f7fd;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.chicago-service-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.chicago-service-card h3 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(18px, 1.25vw, 22px);
+  color: var(--color-navy);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.chicago-service-card p {
+  font-size: 14.5px;
+  color: var(--color-body);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.chicago-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+  transition: gap 0.2s ease;
+}
+
+.chicago-service-link:hover {
+  gap: 11px;
+}
+
+/* 7. Client Testimonials Section */
+.chicago-testimonials-section {
+  padding-block: var(--section-space);
+  background: #ffffff;
+}
+
+.chicago-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.2vw, 32px);
+}
+
+.chicago-testimonial-card {
+  background: var(--color-pale);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(26px, 2.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px #012a4108;
+  position: relative;
+}
+
+.chicago-testimonial-stars {
+  color: #ffb703;
+  margin-bottom: 16px;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.chicago-testimonial-card blockquote {
+  margin: 0 0 24px;
+  font-size: clamp(14px, 0.95vw, 16px);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-style: italic;
+  flex-grow: 1;
+}
+
+.chicago-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #dce4ec;
+  padding-top: 18px;
+}
+
+.chicago-testimonial-author img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+}
+
+.chicago-author-info strong {
+  display: block;
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: 15px;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.chicago-author-info span {
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.review-source-link {
+  align-self: flex-start;
+  margin-top: 18px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.review-source-link:hover,
+.review-source-link:focus-visible {
+  color: var(--color-navy);
+}
+
+/* 8. The Impact Good IT Can Have On Your Business */
+.chicago-impact-section {
+  padding-block: var(--section-space);
+  background: var(--color-ice);
+}
+
+.chicago-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2vw, 32px);
+  margin-bottom: clamp(32px, 3.5vw, 50px);
+}
+
+.chicago-impact-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  border: 1px solid #d8e6f1;
+  padding: clamp(24px, 2.2vw, 34px);
+  box-shadow: 0 4px 18px #012a410a;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.chicago-impact-card:hover {
+  transform: translateY(-4px);
+}
+
+.chicago-impact-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e1f2fc;
+  color: var(--color-primary);
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.chicago-impact-card h4 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(17px, 1.2vw, 20px);
+  color: var(--color-navy);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.chicago-impact-card p {
+  font-size: 14px;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.chicago-impact-cta {
+  text-align: center;
+}
+
+/* 9. Our Promise to You (4 Value Pillars & Partners) */
+.chicago-promise-section {
+  padding-block: var(--section-space);
+  background: #ffffff;
+}
+
+.chicago-promise-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2vw, 32px);
+  margin-bottom: clamp(38px, 4vw, 58px);
+}
+
+.chicago-promise-card {
+  background: var(--color-pale);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  padding: clamp(24px, 2.2vw, 34px);
+}
+
+.chicago-promise-card h3 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(17px, 1.2vw, 21px);
+  color: var(--color-navy);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.chicago-promise-card p {
+  font-size: 14.5px;
+  color: var(--color-body);
+  line-height: 1.65;
+}
+
+/* Partners Strip */
+.chicago-partners-strip {
+  background: linear-gradient(90deg, #042748, #064ccb);
+  border-radius: var(--radius);
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.5vw, 36px);
+  text-align: center;
+  margin-top: clamp(38px, 4vw, 58px);
+  box-shadow: 0 8px 24px rgba(4, 39, 72, 0.25);
+}
+
+.chicago-partners-strip h4 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  margin-bottom: 24px;
+}
+
+.chicago-partners-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 54px);
+}
+
+.chicago-partners-logos img {
+  height: clamp(42px, 3.2vw, 56px);
+  max-height: 58px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.chicago-partners-logos img.apple-logo {
+  height: clamp(34px, 2.4vw, 44px);
+  max-height: 46px;
+}
+
+.chicago-partners-logos img:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* 10. Ready for IT That Won’t Give You a Headache? (CTA Section) */
+.chicago-headache-section {
+  padding-block: var(--section-space);
+  background: #011d33;
+  color: #ffffff;
+}
+
+.chicago-headache-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 4.5vw, 76px);
+  /* Image starts level with the copy instead of centring against it */
+  align-items: start;
+  container-type: inline-size;
+}
+
+.chicago-headache-copy .eyebrow {
+  color: var(--color-cyan, #36b9ed);
+  margin-bottom: 12px;
+}
+
+.chicago-headache-copy h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: #ffffff;
+  line-height: 1.18;
+  margin-bottom: 20px;
+  letter-spacing: -0.025em;
+}
+
+.chicago-headache-copy p {
+  font-size: clamp(15px, 1.05vw, 18px);
+  color: #d3e4f3;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.chicago-headache-copy .button {
+  margin-top: 14px;
+}
+
+.chicago-headache-media {
+  /* Same image-area rule as the team section; media column = 0.85fr of the grid */
+  align-self: stretch;
+  max-height: calc((100cqi - clamp(36px, 4.5vw, 76px)) * 0.425 * 1.25);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.chicago-headache-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 12. Mountain Support Section Override for Chicago */
+.mountain-support-section {
+  position: relative;
+  background-color: #031e33;
+  background-image: url("../assets/images/webp/mountain-climber-banner.webp");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  min-height: clamp(340px, 25vw, 440px);
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding-block: clamp(48px, 4.5vw, 76px);
+}
+
+.mountain-support-copy {
+  max-width: 620px;
+}
+
+.mountain-support-copy h2 {
+  font-size: clamp(26px, 2.3vw, 40px);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 16px;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.mountain-support-copy p {
+  color: #cbe3f7;
+  font-size: clamp(14px, 0.98vw, 16.5px);
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+
+/* 14. Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .chicago-stats-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  /* Five-card variant: two per row, final card full width */
+  .chicago-services-grid-five > .chicago-service-card,
+  .chicago-services-grid-five > .chicago-service-card:nth-child(n + 4) {
+    grid-column: auto;
+  }
+  .chicago-services-grid-five > .chicago-service-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .chicago-services-grid,
+  .chicago-impact-grid,
+  .chicago-promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chicago-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .chicago-team-grid,
+  .chicago-why-grid,
+  .chicago-headache-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  /* Stacked: full-width image at its natural ratio */
+  .chicago-team-media,
+  .chicago-why-media,
+  .chicago-headache-media {
+    max-height: none;
+  }
+  .chicago-stats-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chicago-testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .chicago-stats-list,
+  .chicago-services-grid,
+  .chicago-impact-grid,
+  .chicago-promise-grid {
+    grid-template-columns: 1fr;
+  }
+  .chicago-services-grid-five > .chicago-service-card:last-child {
+    grid-column: auto;
+  }
+  .chicago-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chicago-hero-actions .button {
+    text-align: center;
+  }
+}

@@ -1,0 +1,296 @@
+/*
+ * responsive.css
+ * Loaded after the original site stylesheets (style.css, locations.css, about-us.css).
+ * Holds styles for elements added in the React version, plus fixes that keep
+ * spacing and layout consistent from 320px phones up to large desktops.
+ *
+ * Breakpoints (same as the original CSS):
+ *   ≤ 1050px  small laptop / tablet landscape
+ *   ≤  900px  tablet portrait
+ *   ≤  780px  mobile navigation (hamburger)
+ *   ≤  520px  phones
+ */
+
+/* ---------- Global safety nets ----------
+ * (style.css already clips horizontal overflow with `overflow-x: clip` on
+ * html/body; don't add overflow: hidden here, it would make <body> its own
+ * scroll container and break the sticky header.) */
+img,
+svg {
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+#main:focus {
+  outline: none;
+}
+
+/* ---------- Header: drawer extras (hidden on desktop) ---------- */
+.mobile-nav-actions {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  /* The drawer is taller than small screens: let it scroll instead of overflowing. */
+  .main-navigation.is-open {
+    max-height: calc(100vh - 82px);
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid #e1ebf4;
+  }
+  .main-navigation > a,
+  .nav-trigger {
+    border-bottom: 1px solid #eef2f6;
+  }
+  .nav-trigger[aria-expanded="true"] .down-chevron {
+    transform: rotate(225deg);
+    margin-top: 3px;
+  }
+  .services-nav-link,
+  .services-submenu a {
+    white-space: normal; /* long service names wrap instead of overflowing */
+  }
+  .mobile-nav-actions {
+    display: block;
+    padding-top: 18px;
+  }
+  .mobile-nav-actions .phone-link {
+    font-size: 16px;
+    color: var(--color-navy);
+  }
+  .header-actions .phone-link {
+    display: none;
+  }
+  body.nav-locked {
+    overflow: hidden;
+  }
+  body.nav-locked .back-to-top {
+    display: none;
+  }
+  /* Open accordion item: arrow points down (style.css's hover rule kept it sideways). */
+  .services-nav-item.is-open > .services-nav-link .submenu-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .main-navigation.is-open {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+  }
+}
+
+@media (max-width: 359px) {
+  /* Very small phones: logo, CTA and hamburger must still share one row. */
+  .brand {
+    width: 118px;
+  }
+  .header-cta {
+    padding: 9px 11px;
+    font-size: 10.5px;
+  }
+}
+
+/* ---------- Testimonial dots (new) ---------- */
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.testimonial-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c9d6e3;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.testimonial-dots button.is-active {
+  background: var(--color-primary);
+  transform: scale(1.25);
+}
+.testimonial-dots button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Placeholder pages ---------- */
+.coming-soon {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  background: var(--color-pale);
+}
+.coming-soon h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 52px);
+  color: var(--color-text);
+  margin: 8px 0 16px;
+}
+.coming-soon p:not(.eyebrow) {
+  max-width: 560px;
+}
+.coming-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* =====================================================================
+ * Consistency fixes
+ * ===================================================================== */
+
+/* ---------- One gutter for every section ----------
+ * The hero / "Who we are" blocks came from the About page and used their own
+ * container widths; align them with .container at every breakpoint. */
+.skyview-about .about-container {
+  width: 85.25%;
+  max-width: var(--container-width);
+}
+@media (max-width: 1250px) {
+  .skyview-about .about-container {
+    width: 88%;
+  }
+}
+@media (max-width: 780px) {
+  .skyview-about .about-container {
+    width: 89%;
+  }
+}
+@media (max-width: 520px) {
+  .skyview-about .about-container {
+    width: 88%;
+  }
+}
+
+/* Rules prefixed with body.home-page only apply to the home page; the inner pages
+ * keep the spacing and type scale of their own stylesheets. */
+
+/* ---------- One heading scale for every section title ----------
+ * Same size for all section <h2>s (the small "Trusted. Recognized. Proven."
+ * label and the dialog title keep their own styles). */
+body.home-page #main section h2:not(#recognition-title) {
+  font-size: clamp(27px, 2.45vw, 47px);
+  line-height: 1.2;
+}
+@media (max-width: 520px) {
+  body.home-page #main section h2:not(#recognition-title) {
+    font-size: clamp(25px, 7.2vw, 28px);
+  }
+}
+
+/* ---------- Hero ---------- */
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* Darken further right so the copy never sits on the bright sign in the photo. */
+  body.home-page .skyview-about .about-hero::after {
+    background: linear-gradient(90deg, #001b32 0%, #001b32 50%, #001b32d0 62%, #001b3200 85%);
+  }
+  body.home-page .skyview-about .about-hero-copy {
+    width: 52%;
+  }
+}
+@media (max-width: 520px) {
+  /* Same compact pill as every other button on phones. */
+  body.home-page .skyview-about .hero-cta {
+    width: auto;
+    padding-inline: 28px;
+    align-self: flex-start;
+  }
+}
+
+/* ---------- Founder card ---------- */
+/* founder.webp has a copy of the quote card baked into its right half, so the
+ * HTML card must keep overlapping it; just keep it inside the container. */
+@media (max-width: 1050px) {
+  body.home-page .founder-quote {
+    right: 0;
+  }
+}
+@media (max-width: 400px) {
+  body.home-page .founder-quote {
+    left: 38%;
+    padding: 16px;
+  }
+  body.home-page .founder-quote > p {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Stat cards: equal height, value baseline aligned ---------- */
+body.home-page .stat-card {
+  height: 100%;
+}
+body.home-page .stat-card > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ---------- Footer ---------- */
+/* `.footer-grid nav a { display: block }` beat the flex layout, so the dot touched the name. */
+.footer-grid .location-item-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Page-specific fixes moved out of the old main.js ---------- */
+/* main.js forced a white FAQ band on the compliance page with an inline !important style. */
+body.compliance-services-page .faq-section {
+  background: #fff !important;
+}
+
+/* Service-page hero titles were `white-space: nowrap`; on phones long lines
+ * ("IT Project Management") ran past the screen edge and were cut off. */
+@media (max-width: 520px) {
+  #main h1 span,
+  #main h1 .hero-title-line {
+    white-space: normal;
+  }
+}
+
+/* Area We Serve: three columns of suburb names don't fit small phones. */
+@media (max-width: 420px) {
+  .aws-suburbs-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 20px;
+  }
+  .aws-suburbs-list,
+  .aws-suburbs-list.aws-suburbs-cols-5,
+  .aws-suburbs-list.aws-suburbs-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- CMS (content from the backend) ---------- */
+/* Page HTML wrapper and the placeholders the React sections are mounted into: no box of their own.
+   (The blog grid and category list are real containers, so they keep their layout.) */
+.cms-content,
+.cms-content [data-component='consultation'],
+.cms-content [data-component='testimonials'],
+.cms-content [data-component='city-slider'] {
+  display: contents;
+}
+.form-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-status.is-error {
+  color: #b42318;
+}
+.cms-message {
+  min-height: 40vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px 20px;
+}

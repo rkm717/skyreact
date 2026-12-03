@@ -1,0 +1,91 @@
+-- SkyView Technology CMS schema (MySQL 8). Safe to run more than once.
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Site-wide content kept as JSON documents: site, navigation, locations, testimonials,
+-- consultation, home, blog, mail.
+CREATE TABLE IF NOT EXISTS settings (
+  `key` VARCHAR(64) NOT NULL PRIMARY KEY,
+  value JSON NOT NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  path VARCHAR(191) NOT NULL UNIQUE,
+  label VARCHAR(191) NOT NULL,
+  meta_title VARCHAR(255) NOT NULL DEFAULT '',
+  meta_description TEXT NULL,
+  body_class VARCHAR(255) NOT NULL DEFAULT 'site-consistency',
+  main_class VARCHAR(255) NOT NULL DEFAULT '',
+  css JSON NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  status ENUM('published','draft') NOT NULL DEFAULT 'published',
+  is_system TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS posts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(191) NOT NULL UNIQUE,
+  title VARCHAR(255) NOT NULL,
+  meta_title VARCHAR(255) NOT NULL DEFAULT '',
+  meta_description TEXT NULL,
+  excerpt TEXT NULL,
+  content MEDIUMTEXT NOT NULL,
+  image VARCHAR(255) NULL,
+  image_alt VARCHAR(255) NOT NULL DEFAULT '',
+  image_width INT NULL,
+  image_height INT NULL,
+  card_image VARCHAR(255) NULL,
+  categories JSON NOT NULL,
+  related JSON NOT NULL,
+  read_time VARCHAR(40) NOT NULL DEFAULT '',
+  canonical_url VARCHAR(255) NOT NULL DEFAULT '',
+  share_image VARCHAR(255) NOT NULL DEFAULT '',
+  is_featured TINYINT(1) NOT NULL DEFAULT 0,
+  status ENUM('published','draft') NOT NULL DEFAULT 'published',
+  published_at DATETIME NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_posts_listing (status, published_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS media (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  path VARCHAR(191) NOT NULL UNIQUE,
+  original_name VARCHAR(255) NOT NULL DEFAULT '',
+  mime VARCHAR(80) NOT NULL,
+  size INT UNSIGNED NOT NULL,
+  width INT NULL,
+  height INT NULL,
+  alt VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS submissions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  form_type VARCHAR(40) NOT NULL,
+  name VARCHAR(255) NOT NULL DEFAULT '',
+  email VARCHAR(254) NOT NULL DEFAULT '',
+  phone VARCHAR(60) NOT NULL DEFAULT '',
+  company VARCHAR(255) NOT NULL DEFAULT '',
+  data JSON NOT NULL,
+  page_url VARCHAR(500) NOT NULL DEFAULT '',
+  ip VARCHAR(64) NOT NULL DEFAULT '',
+  user_agent VARCHAR(500) NOT NULL DEFAULT '',
+  email_status ENUM('sent','failed','not_configured') NOT NULL DEFAULT 'not_configured',
+  email_error VARCHAR(500) NOT NULL DEFAULT '',
+  is_read TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_submissions_type (form_type, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

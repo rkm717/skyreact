@@ -1,0 +1,1021 @@
+.skyview-about {
+  --about-ink: #11192b;
+  --about-copy: #39485e;
+  --about-blue: #0076ed;
+  --about-cyan: #00a6e8;
+  --about-dark: #07131f;
+  --about-pale: #eff8fb;
+  --about-reference: url("../assets/images/webp/about-us-reference.webp");
+  margin: 0;
+  width: 100%;
+  color: var(--about-ink);
+  background: #fff;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: clamp(13px, 0.89vw, 18px);
+  line-height: 1.85;
+  font-weight: 400;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+.skyview-about *,
+.skyview-about *::before,
+.skyview-about *::after {
+  box-sizing: border-box;
+}
+.skyview-about .about-icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.skyview-about svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.skyview-about .about-container {
+  width: 85.5%;
+  max-width: 1640px;
+  margin-inline: auto;
+}
+.skyview-about h1,
+.skyview-about h2,
+.skyview-about h3 {
+  margin: 0;
+  color: var(--about-ink);
+  font-family: var(--font-heading, Montserrat, Arial, sans-serif);
+  font-weight: 700;
+}
+.skyview-about h2 {
+  font-size: clamp(28px, 2.4vw, 48px);
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.1vw;
+}
+.skyview-about p {
+  margin: 0 0 1.55vw;
+  color: var(--about-copy);
+}
+.skyview-about .about-eyebrow {
+  color: var(--about-blue);
+  font-size: clamp(10px, 0.85vw, 16px);
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  margin-bottom: 0.95vw;
+}
+.skyview-about .about-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.4em 1.7em;
+  min-height: 34px;
+  border: 1.5px solid var(--about-cyan);
+  border-radius: 999px;
+  color: #0086bd;
+  background: transparent;
+  font-size: clamp(11px, 0.73vw, 15px);
+  font-weight: 600;
+  line-height: 1.8;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.skyview-about .about-button svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.skyview-about .about-button:hover {
+  color: #fff;
+  background: #007faf;
+}
+
+/* Keep the consultation copy aligned with the static HTML design. */
+.skyview-about .consultation-section h2 {
+  color: #fff;
+}
+
+/* WordPress may add empty paragraphs around rich-text sections. */
+.skyview-about > p:empty,
+.skyview-about section > p:empty {
+  display: none;
+}
+.skyview-about .about-who .about-button {
+  min-height: 48px !important;
+  padding: 12px 28px !important;
+  border-radius: 9999px !important;
+  font-family: var(--font-heading, Montserrat, sans-serif) !important;
+  font-size: clamp(12px, 0.93vw, 15px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  background-color: var(--color-primary, #0077ed) !important;
+  border: 1.5px solid var(--color-primary, #0077ed) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 119, 237, 0.25);
+}
+.skyview-about .about-who .about-button:hover {
+  background-color: #0064ca !important;
+  border-color: #0064ca !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(0, 119, 237, 0.35);
+}
+.skyview-about .about-who .about-button svg {
+  stroke: #ffffff !important;
+}
+.skyview-about a:focus-visible {
+  outline: 3px solid #0076ed;
+  outline-offset: 5px;
+}
+.skyview-about [id] {
+  scroll-margin-top: 32px;
+}
+.skyview-about .about-photo {
+  background-image: var(--about-reference);
+  background-repeat: no-repeat;
+  border-radius: clamp(10px, 0.8vw, 16px);
+  box-shadow: 0 16px 24px -12px #07131f40;
+  overflow: hidden;
+}
+.skyview-about .about-two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5.3%;
+}
+
+.skyview-about .about-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(465px, 35.25vw, 677px);
+  background-color: #001b32;
+  background-image: url("../assets/images/optimized/hero-office.webp");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.skyview-about .about-hero::before {
+  display: none !important;
+}
+.skyview-about .about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #001b32 0%,
+    #001b32 40.5%,
+    #001b32e8 43%,
+    #001b3200 58%
+  );
+}
+.skyview-about .about-hero-copy {
+  width: 40%;
+  padding-top: clamp(45px, 5vw, 96px);
+  padding-bottom: clamp(40px, 4vw, 77px);
+}
+.skyview-about .about-hero .about-eyebrow {
+  color: #41c2f5;
+  font-size: clamp(10px, 0.72vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 1.15vw;
+}
+.skyview-about h1 {
+  font-size: clamp(38px, 3.85vw, 76px);
+  color: #fff;
+  line-height: 1.09;
+  letter-spacing: 0.005em;
+  font-weight: 800;
+  margin-bottom: 0.9vw;
+}
+.skyview-about h1 span {
+  color: #36b8ee;
+  white-space: nowrap;
+}
+.skyview-about .about-hero-copy > p {
+  color: #fff;
+  font-family: var(--font-body, "Open Sans", Arial, sans-serif);
+  font-size: clamp(17px, 1.31vw, 25px);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.skyview-about .about-who {
+  padding: 3.5vw 0 3.7vw;
+  background: #ffffff !important;
+}
+.skyview-about .about-who .about-two-column {
+  grid-template-columns: 44% 49%;
+  justify-content: space-between;
+  gap: 7%;
+}
+.skyview-about .about-who-copy > p:not(.about-eyebrow) {
+  max-width: 94%;
+  margin-bottom: 1.65vw;
+}
+.skyview-about .about-city-photo,
+.skyview-about .about-city-slider-container {
+  aspect-ratio: 744 / 570;
+  width: 100%;
+  border-radius: clamp(10px, 0.8vw, 16px);
+  box-shadow: 0 16px 24px -12px #07131f40;
+  overflow: hidden;
+  position: relative;
+  background-color: #07131f;
+}
+.skyview-about .about-city-slider-container {
+  align-self: start;
+}
+.skyview-about .about-city-slider-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.skyview-about .about-city-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skyview-about .about-city-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+.skyview-about .about-city-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.skyview-about .about-city-nav {
+  position: absolute;
+  left: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 5;
+  background: rgba(10, 22, 38, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: clamp(10px, 0.8vw, 14px);
+  padding: clamp(10px, 1.1vw, 16px) clamp(14px, 1.4vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.6vw, 10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  min-width: clamp(130px, 12vw, 180px);
+}
+.skyview-about .about-city-nav-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.7vw, 12px);
+  background: transparent;
+  border: none;
+  padding: 3px 0;
+  color: #ffffff;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: clamp(12px, 0.88vw, 15px);
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+  user-select: none;
+}
+.skyview-about .about-city-nav-item:hover {
+  color: #36b8ee;
+  transform: translateX(2px);
+}
+.skyview-about .about-city-nav-item.is-active {
+  color: #36b8ee;
+  font-weight: 700;
+}
+.skyview-about .about-city-nav-item .city-pin {
+  width: clamp(13px, 0.9vw, 16px);
+  height: clamp(13px, 0.9vw, 16px);
+  fill: #00a6e8;
+  flex-shrink: 0;
+  transition:
+    transform 0.2s ease,
+    fill 0.2s ease;
+}
+.skyview-about .about-city-nav-item:not(.is-active) .city-pin {
+  fill: #00a6e8b3;
+  opacity: 0.85;
+}
+.skyview-about .about-city-nav-item.is-active .city-pin {
+  fill: #36b8ee;
+  filter: drop-shadow(0 0 5px rgba(54, 184, 238, 0.7));
+}
+@media (max-width: 600px) {
+  .skyview-about .about-city-nav {
+    left: 10px;
+    bottom: 10px;
+    padding: 8px 12px;
+    gap: 5px;
+    min-width: 110px;
+  }
+  .skyview-about .about-city-nav-item {
+    font-size: 11px;
+    gap: 6px;
+  }
+}
+
+.skyview-about .about-founder {
+  padding: 3.5vw 0;
+}
+.skyview-about .about-founder-grid {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 4%;
+  align-items: center;
+  padding-inline: 1.9%;
+}
+.skyview-about .about-founder-photo {
+  aspect-ratio: 640 / 539;
+  background-size: 312.5% auto;
+  background-position: 13.5294% 29.6578%;
+}
+.skyview-about .about-founder-copy {
+  padding-block: 0.4vw;
+}
+.skyview-about .about-founder-copy > p:not(.about-eyebrow) {
+  margin-bottom: 0.8vw;
+}
+.skyview-about .about-founder-signoff {
+  margin-top: 2vw;
+}
+.skyview-about .about-founder-signoff p {
+  margin: 0;
+  line-height: 1.85;
+}
+.skyview-about .about-founder-signoff .about-signature {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 1.65vw, 33px);
+  font-style: italic;
+  color: var(--about-ink);
+  line-height: 1.3;
+  margin-bottom: 0.2vw;
+}
+.skyview-about .about-founder-signoff .about-founder-name {
+  color: var(--about-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.94em;
+}
+
+.skyview-about .about-stats {
+  background: var(--about-dark);
+  color: #fff;
+  padding: 2.2vw 0;
+}
+.skyview-about .about-stats-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.skyview-about .about-stats-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.85vw;
+  padding-left: 1.7vw;
+  border-left: 1px solid #ffffff1a;
+  font-size: clamp(14px, 1.12vw, 23px);
+  line-height: 1.5;
+}
+.skyview-about .about-stats-list li:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.skyview-about .about-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8vw;
+  height: 2.8vw;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 6px;
+  color: #14d2e9;
+  background: #082735;
+}
+.skyview-about .about-stat-icon svg {
+  width: 65%;
+  height: 65%;
+}
+.skyview-about .about-stat-caption {
+  display: block;
+  font-size: 0.72em;
+}
+.skyview-about .about-stats-list strong {
+  font-weight: 700;
+}
+
+.skyview-about .about-team {
+  padding: 4vw 0;
+  background: var(--about-pale);
+}
+.skyview-about .about-team .about-two-column {
+  grid-template-columns: 46% 50.5%;
+  gap: 3.5%;
+}
+.skyview-about .about-team-copy p:not(.about-eyebrow) {
+  line-height: 1.3;
+  margin-bottom: 1vw;
+}
+.skyview-about .about-team-copy h2 {
+  margin-bottom: 1.1vw;
+}
+.skyview-about .about-team-photo {
+  aspect-ratio: 866 / 560;
+  background-size: 230.9469% auto;
+  background-position: 86.7725% 49.836%;
+}
+.skyview-about .about-team .about-button {
+  margin-top: 0.3vw;
+}
+
+.skyview-about .about-values {
+  padding: 5.1vw 0;
+}
+.skyview-about .about-values h2 {
+  margin-bottom: 2.35vw;
+}
+.skyview-about .about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.35vw;
+}
+.skyview-about .about-value-card {
+  padding: 1.25vw 1.2vw 0.4vw;
+  border: 1px solid #dfe6ec;
+  border-radius: 10px;
+  background: #f9fbfd;
+}
+.skyview-about .about-value-icon {
+  display: grid;
+  place-items: center;
+  width: 2.15vw;
+  height: 2.15vw;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 7px;
+  color: #009ad0;
+  background: #dff2ff;
+  margin-bottom: 1vw;
+}
+.skyview-about .about-value-card:nth-child(even) .about-value-icon {
+  background: #ccfaff;
+}
+.skyview-about .about-value-card h3 {
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: clamp(17px, 1.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.55vw;
+}
+.skyview-about .about-value-card p {
+  margin: 0;
+  line-height: 1.85;
+}
+
+.skyview-about .about-process {
+  padding: 5.6vw 0 5.8vw;
+  background: var(--about-dark);
+  color: #fff;
+}
+.skyview-about .about-process .about-eyebrow {
+  color: #20d8ee;
+  margin-bottom: 0.4vw;
+}
+.skyview-about .about-process h2 {
+  color: #fff;
+  margin-bottom: 2.25vw;
+}
+.skyview-about .about-process-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.3vw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.skyview-about .about-process-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 3%;
+  top: 1.3vw;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    #087ca3 0 10px,
+    transparent 10px 21px
+  );
+}
+.skyview-about .about-step-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-bottom: 0.9vw;
+}
+.skyview-about .about-step-heading > span:last-child {
+  padding-inline: 0.2vw;
+  background: var(--about-dark);
+}
+.skyview-about .about-step-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6vw;
+  height: 2.6vw;
+  min-width: 36px;
+  min-height: 36px;
+  color: #fff;
+  border-radius: 50%;
+  background: #0096d2;
+}
+.skyview-about .about-process-list li:nth-child(even) .about-step-icon {
+  background: #08bed6;
+  color: #003040;
+}
+.skyview-about .about-process-list li:last-child .about-step-icon {
+  background: #28d5ea;
+}
+.skyview-about .about-process h3 {
+  color: #fff;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 1em;
+  margin-bottom: 1vw;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.skyview-about .about-process-list p {
+  color: #a3afc0;
+  font-size: clamp(10px, 0.61vw, 13px);
+  line-height: 1.8;
+  max-width: 75%;
+  margin: 0;
+}
+
+.skyview-about .about-technology {
+  padding: 3.7vw 0 2.8vw;
+}
+.skyview-about .about-technology-grid {
+  display: grid;
+  grid-template-columns: 41% 1fr;
+  gap: clamp(20px, 2vw, 34px);
+  align-items: stretch;
+}
+.skyview-about .about-technology-photo {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  background-image: url("../assets/images/webp/about-technology.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: clamp(10px, 0.8vw, 16px);
+  box-shadow: 0 6px 12px #07131f18;
+}
+.skyview-about .about-technology-copy {
+  padding: 2.25vw 2.45vw;
+  border: 1px solid #dce2e9;
+  border-radius: 15px;
+}
+.skyview-about .about-technology-copy h2 {
+  margin-bottom: 1.25vw;
+}
+.skyview-about .about-technology-copy p:not(.about-eyebrow) {
+  margin-bottom: 1.5vw;
+}
+
+.skyview-about .about-support-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 26.7vw;
+  max-height: 540px;
+  overflow: hidden;
+  background-color: #002446;
+}
+.skyview-about .about-support-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../assets/images/webp/about-mountain-banner.webp");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+.skyview-about .about-support-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #002446 0%,
+    #002446 54%,
+    #002446fa 58%,
+    #00244600 72%
+  );
+}
+.skyview-about .about-support-copy {
+  padding: 4vw 0;
+  width: 63%;
+}
+.skyview-about .about-support-copy h2 {
+  color: #fff;
+  margin-bottom: 0.7vw;
+}
+.skyview-about .about-support-copy p {
+  color: #fff;
+  margin-bottom: 1.6vw;
+}
+.skyview-about .about-button-filled {
+  color: #fff;
+  background: #00a4f0;
+  border-color: #00a4f0;
+  padding: 0.65em 1.8em;
+  font-size: clamp(12px, 0.88vw, 18px);
+}
+
+@media (min-width: 1920px) {
+  .skyview-about .about-hero {
+    min-height: 677px;
+    max-height: none;
+  }
+  .skyview-about .about-hero-copy {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .skyview-about .about-support-cta {
+    max-height: none;
+  }
+}
+@media (max-width: 1100px) {
+  .skyview-about .about-container {
+    width: 88%;
+  }
+  .skyview-about h2 {
+    font-size: 27px;
+  }
+  .skyview-about .about-hero-copy {
+    width: 46%;
+  }
+  .skyview-about h1 {
+    font-size: 37px;
+  }
+  .skyview-about .about-hero {
+    min-height: clamp(465px, 35.25vw, 677px);
+  }
+  .skyview-about .about-hero::before {
+    background-size: cover;
+    background-position: right center;
+  }
+  .skyview-about .about-hero::after {
+    background: linear-gradient(90deg, #001b32 42%, #001b3200 70%);
+  }
+  .skyview-about .about-who,
+  .skyview-about .about-team,
+  .skyview-about .about-values {
+    padding-block: 48px;
+  }
+  .skyview-about .about-who .about-two-column {
+    grid-template-columns: 47% 49%;
+    gap: 4%;
+  }
+  .skyview-about .about-who .about-two-column,
+  .skyview-about .about-team .about-two-column,
+  .skyview-about .about-founder-grid,
+  .skyview-about .about-technology-grid {
+    align-items: start;
+  }
+  .skyview-about .about-founder {
+    padding-block: 44px 64px;
+  }
+  .skyview-about .about-founder-grid {
+    padding: 0;
+    grid-template-columns: 40% 56%;
+  }
+  .skyview-about .about-values-grid {
+    gap: 12px;
+  }
+  .skyview-about .about-value-card {
+    padding: 16px 12px;
+  }
+  .skyview-about .about-value-card h3 {
+    font-size: 18px;
+  }
+  .skyview-about .about-value-card p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .skyview-about .about-process-list::before {
+    top: 18px;
+  }
+  .skyview-about .about-technology-copy {
+    padding: 24px;
+  }
+  .skyview-about .about-support-copy {
+    width: 68%;
+  }
+  .skyview-about .about-support-copy br {
+    display: none;
+  }
+  .skyview-about .about-support-cta {
+    min-height: 310px;
+  }
+  .skyview-about .about-support-cta::before {
+    background-size: cover;
+    background-position: right center;
+  }
+}
+@media (max-width: 760px) {
+  .skyview-about {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .skyview-about .about-container {
+    width: calc(100% - 40px);
+  }
+  .skyview-about h2 {
+    font-size: clamp(27px, 5.1vw, 35px);
+    line-height: 1.22;
+    margin-bottom: 18px;
+  }
+  .skyview-about h2 br {
+    display: none;
+  }
+  .skyview-about p {
+    margin-bottom: 20px;
+  }
+  .skyview-about .about-eyebrow {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  .skyview-about .about-button {
+    min-height: 42px;
+    font-size: 12px;
+    padding: 6px 20px;
+  }
+  .skyview-about .about-two-column,
+  .skyview-about .about-who .about-two-column,
+  .skyview-about .about-team .about-two-column,
+  .skyview-about .about-founder-grid,
+  .skyview-about .about-technology-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+  .skyview-about .about-technology-photo {
+    aspect-ratio: 670 / 406;
+    height: auto;
+    min-height: 240px;
+  }
+  .skyview-about .about-hero {
+    min-height: 520px;
+    max-height: none;
+  }
+  .skyview-about .about-hero::before {
+    background-size: cover;
+    background-position: 70% center;
+    opacity: 0.5;
+  }
+  .skyview-about .about-hero::after {
+    background: linear-gradient(90deg, #001b32fa, #001b32dc 60%, #001b3270);
+  }
+  .skyview-about .about-hero-copy {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 0 60px;
+  }
+  .skyview-about h1 {
+    font-size: clamp(36px, 7.6vw, 54px);
+    margin-bottom: 20px;
+  }
+  .skyview-about .about-hero .about-eyebrow {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+  .skyview-about .about-hero-copy > p {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 390px;
+  }
+  .skyview-about .about-who-copy > p:not(.about-eyebrow) {
+    max-width: none;
+    margin-bottom: 22px;
+  }
+  .skyview-about .about-founder {
+    padding-block: 42px 50px;
+  }
+  .skyview-about .about-founder-photo {
+    max-width: 530px;
+    width: 100%;
+  }
+  .skyview-about .about-founder-copy > p:not(.about-eyebrow) {
+    margin-bottom: 16px;
+  }
+  .skyview-about .about-founder-signoff {
+    margin-top: 25px;
+  }
+  .skyview-about .about-founder-signoff .about-signature {
+    font-size: 27px;
+    margin-bottom: 5px;
+  }
+  .skyview-about .about-stats {
+    padding-block: 30px;
+  }
+  .skyview-about .about-stats-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+  .skyview-about .about-stats-list li {
+    padding-left: 12px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .skyview-about .about-stats-list li:nth-child(odd) {
+    border: 0;
+    padding: 0;
+  }
+  .skyview-about .about-stat-icon {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .skyview-about .about-stat-caption {
+    font-size: 10px;
+  }
+  .skyview-about .about-team-copy p:not(.about-eyebrow) {
+    line-height: 1.7;
+    margin-bottom: 17px;
+  }
+  .skyview-about .about-team-copy h2 {
+    margin-bottom: 18px;
+  }
+  .skyview-about .about-values h2 {
+    margin-bottom: 26px;
+  }
+  .skyview-about .about-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .skyview-about .about-value-card {
+    padding: 20px;
+  }
+  .skyview-about .about-value-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .skyview-about .about-value-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 16px;
+  }
+  .skyview-about .about-value-card h3 {
+    font-size: 20px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .skyview-about .about-value-card p {
+    font-size: 13px;
+  }
+  .skyview-about .about-process {
+    padding-block: 48px;
+  }
+  .skyview-about .about-process .about-eyebrow {
+    margin-bottom: 12px;
+  }
+  .skyview-about .about-process h2 {
+    margin-bottom: 32px;
+  }
+  .skyview-about .about-process-list {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .skyview-about .about-process-list::before {
+    top: 0;
+    bottom: 0;
+    left: 19px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: repeating-linear-gradient(
+      to bottom,
+      #087ca3 0 8px,
+      transparent 8px 16px
+    );
+  }
+  .skyview-about .about-process-list li {
+    position: relative;
+    padding-left: 58px;
+  }
+  .skyview-about .about-step-heading {
+    margin: 0 0 6px;
+    gap: 0;
+    min-height: 23px;
+  }
+  .skyview-about .about-step-icon {
+    position: absolute;
+    left: -58px;
+    top: 0;
+    width: 40px;
+    height: 40px;
+  }
+  .skyview-about .about-process h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .skyview-about .about-process-list p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .skyview-about .about-technology {
+    padding-block: 38px;
+  }
+  .skyview-about .about-technology-grid {
+    gap: 20px;
+  }
+  .skyview-about .about-technology-copy {
+    padding: 26px 22px;
+  }
+  .skyview-about .about-technology-copy h2 {
+    margin-bottom: 18px;
+  }
+  .skyview-about .about-technology-copy p:not(.about-eyebrow) {
+    margin-bottom: 22px;
+  }
+  .skyview-about .about-support-cta {
+    min-height: 400px;
+    max-height: none;
+  }
+  .skyview-about .about-support-cta::before {
+    background-size: cover;
+    background-position: 75% center;
+  }
+  .skyview-about .about-support-cta::after {
+    background: linear-gradient(
+      90deg,
+      #002446f7 0%,
+      #002446db 65%,
+      #00244675 100%
+    );
+  }
+  .skyview-about .about-support-copy {
+    width: 100%;
+    max-width: 520px;
+    padding-block: 48px;
+  }
+  .skyview-about .about-support-copy h2 {
+    margin-bottom: 18px;
+  }
+  .skyview-about .about-support-copy p {
+    margin-bottom: 25px;
+  }
+}
+@media (max-width: 380px) {
+  .skyview-about .about-container {
+    width: calc(100% - 32px);
+  }
+  .skyview-about .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+  .skyview-about .about-value-card:last-child {
+    grid-column: auto;
+  }
+  .skyview-about .about-stats-list li {
+    font-size: 11px;
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skyview-about .about-button {
+    transition: none;
+  }
+}

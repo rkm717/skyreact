@@ -1,0 +1,259 @@
+/* Website-wide consistency layer for non-master static pages. */
+:root {
+  --about-ink: var(--color-text);
+  --about-copy: var(--color-body);
+  --about-blue: var(--color-primary);
+  --about-cyan: var(--color-cyan);
+  --about-dark: #01182e;
+  --about-pale: #f1f8fc;
+  --sv-ink: var(--color-text);
+  --sv-muted: var(--color-body);
+  --sv-navy: var(--color-navy);
+  --sv-blue: var(--color-primary);
+  --sv-cyan: var(--color-cyan);
+  --sv-border: var(--color-border);
+  --site-card-radius: 16px;
+}
+
+body.site-consistency {
+  font-family: var(--font-body);
+}
+
+body.site-consistency .skyview-about h1,
+body.site-consistency .skyview-about h2,
+body.site-consistency .skyview-about h3,
+body.site-consistency .sv-blog h1,
+body.site-consistency .sv-blog h2,
+body.site-consistency .sv-blog h3 {
+  font-family: var(--font-heading) !important;
+}
+
+body.site-consistency .sv-blog {
+  font-family: var(--font-body);
+}
+
+body.site-consistency .skyview-about {
+  --about-ink: var(--color-text);
+  --about-copy: var(--color-body);
+  --about-blue: var(--color-primary);
+  --about-cyan: var(--color-cyan);
+  --about-dark: #01182e;
+  --about-pale: #f1f8fc;
+}
+
+body.site-consistency .about-container,
+body.site-consistency .sv-blog .blog-container {
+  width: 85.25%;
+  max-width: var(--container-width);
+}
+
+body.site-consistency main :is(
+    .about-hero h1,
+    .appointment-hero-title,
+    .aws-hero-title,
+    .blog-hero h1,
+    .chicago-hero-content h1,
+    .quote-hero-title,
+    .pt-hero-title,
+    .reviews-hero-content h1
+  ) {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2.5rem, 3.75vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.08rem !important;
+}
+
+body.site-consistency main h2 {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2rem, 2.45vw, 2.875rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.045em !important;
+}
+
+body.site-consistency .sv-blog .blog-sidebar h2 {
+  font-size: clamp(14px, 0.94vw, 18px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.5px !important;
+}
+
+body.site-consistency .pt-section h2 {
+  font-size: clamp(24px, 1.95vw, 36px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+body.site-consistency main h3 {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.25rem, 1.4vw, 1.625rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+body.site-consistency main :is(.eyebrow, [class*="-eyebrow"]) {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(11px, 0.94vw, 18px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.08rem !important;
+  text-transform: uppercase !important;
+}
+
+body.site-consistency main :is(
+    .button:not(.header-cta):not(.form-submit),
+    .about-button,
+    .aws-city-btn,
+    .pill-button,
+    .appointment-submit-btn,
+    .service-quote-btn
+  ) {
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(12px, 0.93vw, 15px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  transition: all 0.25s ease;
+}
+
+body.site-consistency main .hero-button {
+  min-height: 52px;
+  padding: 14px 34px;
+}
+
+body.site-consistency main :is(
+    .about-button,
+    .appointment-submit-btn,
+    .aws-city-btn,
+    .pill-button
+  ) {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+
+body.site-consistency main :is(
+    .about-button:hover,
+    .appointment-submit-btn:hover,
+    .aws-city-btn:hover,
+    .pill-button:hover
+  ) {
+  background-color: #0064ca !important;
+  border-color: #0064ca !important;
+  color: #fff !important;
+}
+
+body.site-consistency main :is(
+    .appointment-accent,
+    .quote-accent,
+    .color-cyan,
+    .about-hero h1 span,
+    .aws-hero-title span,
+    .blog-hero h1 span
+  ) {
+  color: var(--color-cyan) !important;
+}
+
+body.site-consistency main :is(
+    .about-photo,
+    .about-city-photo,
+    .about-city-slider-container,
+    .about-value-card,
+    .appointment-form-card,
+    .appointment-testimonial-card,
+    .aws-who-image-wrap,
+    .aws-city-media,
+    .aws-suburbs-card,
+    .subscribe-card,
+    .article-card,
+    .resource-card,
+    .chicago-stat-card,
+    .chicago-service-card,
+    .chicago-testimonial-card,
+    .chicago-impact-card,
+    .chicago-promise-card,
+    .chicago-office-card,
+    .charlotte-office-details-card,
+    .service-quote-card,
+    .outcome-card
+  ) {
+  border-radius: var(--site-card-radius) !important;
+}
+
+@media (max-width: 900px) {
+  body.site-consistency main :is(
+      .about-hero h1,
+      .appointment-hero-title,
+      .aws-hero-title,
+      .blog-hero h1,
+      .chicago-hero-content h1,
+      .quote-hero-title,
+      .pt-hero-title,
+      .reviews-hero-content h1
+    ) {
+    font-size: 3.25rem !important;
+    letter-spacing: -0.05rem !important;
+  }
+
+  body.site-consistency main h2 {
+    font-size: 2.2rem !important;
+  }
+
+  body.site-consistency main h3 {
+    font-size: 1.4rem !important;
+  }
+}
+
+@media (max-width: 620px) {
+  body.site-consistency main :is(
+      .about-hero h1,
+      .appointment-hero-title,
+      .aws-hero-title,
+      .blog-hero h1,
+      .chicago-hero-content h1,
+      .quote-hero-title,
+      .pt-hero-title,
+      .reviews-hero-content h1
+    ) {
+    font-size: clamp(2rem, 7.8vw, 2.875rem) !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.04rem !important;
+  }
+
+  body.site-consistency main h2 {
+    font-size: 1.85rem !important;
+    line-height: 1.25 !important;
+  }
+
+  body.site-consistency main h3 {
+    font-size: 1.2rem !important;
+  }
+
+  body.site-consistency main :is(.eyebrow, [class*="-eyebrow"]) {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.055rem !important;
+  }
+}
+
+/* Reviews awards use the same compact typography as service-page awards. */
+body.site-consistency.reviews-page main .recognition-heading h2 {
+  font-size: clamp(19px, 1.43vw, 27px) !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+@media (max-width: 780px) {
+  body.site-consistency.reviews-page main .recognition-heading h2 {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  body.site-consistency.reviews-page main .recognition-heading h2 {
+    font-size: 17px !important;
+  }
+}

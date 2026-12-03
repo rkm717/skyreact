@@ -1,0 +1,761 @@
+/* ==========================================================================
+   Area We Serve Page Styles - SkyView Technology
+   ========================================================================== */
+
+/* 1. Page Root & Utility Variables */
+:root {
+  --aws-navy-dark: #031c30;
+  --aws-navy-card: #052740;
+  --aws-cyan: #36b9ed;
+  --aws-blue-primary: #006fdc;
+  --aws-blue-hover: #0060c2;
+  --aws-bg-light: #f4f8fb;
+  --aws-bg-faq: #edf5fa;
+  --aws-border: #e2e8f0;
+  --aws-text-main: #11192b;
+  --aws-text-muted: #556476;
+}
+
+/* 2. Hero Section */
+.aws-hero {
+  position: relative;
+  background-color: #01182e;
+  background-image: url("../assets/images/webp/it-support-banners.webp");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  min-height: clamp(480px, 32vw, 573px);
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  overflow: hidden;
+  padding: clamp(60px, 5.5vw, 90px) 0;
+}
+
+.aws-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #01182c 0%,
+    rgba(1, 24, 44, 0.95) 32%,
+    rgba(1, 24, 44, 0.5) 48%,
+    transparent 64%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aws-hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+.aws-hero-content {
+  max-width: 660px;
+}
+
+.aws-hero-eyebrow {
+  color: var(--aws-cyan);
+  font-family: var(--font-heading, Montserrat, Arial, sans-serif);
+  font-size: clamp(12px, 0.9vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: clamp(14px, 1.2vw, 22px);
+  display: inline-block;
+}
+
+.aws-hero-title {
+  font-family: var(--font-heading, Montserrat, Arial, sans-serif);
+  font-size: clamp(34px, 3.8vw, 61.6px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: clamp(16px, 1.4vw, 24px);
+}
+
+.aws-hero-title span {
+  color: var(--aws-cyan);
+}
+
+.aws-hero-description {
+  font-family: var(--font-body, "Open Sans", Arial, sans-serif);
+  font-size: clamp(17px, 1.31vw, 25px);
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 0;
+  max-width: 680px;
+}
+
+@media (min-width: 1200px) {
+  .aws-hero-title {
+    font-size: 61.6px;
+  }
+}
+
+/* 3. Who We Are Section */
+.aws-who-we-are {
+  padding-block: clamp(48px, 4.2vw, 84px) clamp(36px, 3vw, 56px);
+  background-color: #ffffff;
+}
+
+.aws-who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 4.5vw, 80px);
+  align-items: center;
+}
+
+.aws-eyebrow {
+  color: var(--aws-blue-primary);
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(11px, 0.85vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: clamp(10px, 0.8vw, 16px);
+  display: inline-block;
+}
+
+.aws-section-title {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(26px, 2.3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--aws-navy-card);
+  margin-bottom: clamp(16px, 1.2vw, 24px);
+}
+
+.aws-who-copy p {
+  font-size: clamp(14px, 0.95vw, 17px);
+  line-height: 1.8;
+  color: var(--aws-text-muted);
+  margin-bottom: clamp(14px, 1.1vw, 20px);
+}
+
+.aws-who-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.aws-who-image-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(5, 39, 64, 0.1);
+}
+
+.aws-who-image-wrap img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* 4. Local Benefits Grid (5 items) */
+.aws-benefits {
+  padding-bottom: clamp(48px, 4.5vw, 80px);
+  background-color: #ffffff;
+}
+
+.aws-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 2.4vw, 44px) clamp(20px, 2vw, 36px);
+}
+
+.aws-benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.2vw, 20px);
+}
+
+.aws-benefit-icon {
+  width: clamp(44px, 3.2vw, 54px);
+  height: clamp(44px, 3.2vw, 54px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e8f5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d0e8f7;
+}
+
+.aws-benefit-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.aws-benefit-content h3 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(16px, 1.15vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--aws-navy-card);
+  margin-bottom: 6px;
+}
+
+.aws-benefit-content p {
+  font-size: clamp(13px, 0.85vw, 15px);
+  line-height: 1.65;
+  color: var(--aws-text-muted);
+  margin: 0;
+}
+
+/* 5. Stats Ribbon */
+.aws-stats-ribbon {
+  background-color: #031726;
+  color: #ffffff;
+  padding-block: clamp(22px, 1.8vw, 32px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aws-stats-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(12px, 1.4vw, 24px);
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aws-stat-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 0.9vw, 16px);
+  padding-left: clamp(12px, 1.1vw, 20px);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aws-stat-item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.aws-stat-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aws-stat-badge img {
+  width: clamp(32px, 2.2vw, 38px);
+  height: clamp(32px, 2.2vw, 38px);
+  object-fit: contain;
+  display: block;
+}
+
+.aws-stat-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.aws-stat-title {
+  font-family: var(--font-heading, Montserrat, Arial, sans-serif);
+  font-size: clamp(14px, 1.02vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.aws-stat-sub {
+  font-size: clamp(12px, 0.82vw, 14px);
+  color: #c0cfdc;
+  line-height: 1.25;
+}
+
+/* 6. City Service Sections (Chicago, Charlotte, Charleston) */
+.aws-city-section {
+  padding-block: clamp(56px, 4.6vw, 90px);
+}
+
+.aws-city-section.bg-light {
+  background-color: var(--aws-bg-light);
+}
+
+.aws-city-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(36px, 4.5vw, 84px);
+  align-items: center;
+  margin-bottom: clamp(32px, 2.8vw, 52px);
+}
+
+.aws-city-grid.reversed {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.aws-city-grid.reversed .aws-city-media {
+  order: 1;
+}
+
+.aws-city-grid.reversed .aws-city-copy {
+  order: 2;
+}
+
+.aws-city-copy h2 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(26px, 2.3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--aws-navy-card);
+  margin-bottom: clamp(16px, 1.2vw, 22px);
+}
+
+.aws-city-copy p {
+  font-size: clamp(14px, 0.95vw, 17px);
+  line-height: 1.8;
+  color: var(--aws-text-muted);
+  margin-bottom: clamp(14px, 1vw, 18px);
+}
+
+.aws-city-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--aws-blue-primary);
+  color: #ffffff;
+  padding: 13px 28px;
+  border-radius: 50px;
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(13px, 0.88vw, 16px);
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.aws-city-btn:hover {
+  background-color: var(--aws-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 119, 237, 0.25);
+  color: #ffffff;
+}
+
+.aws-city-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(5, 39, 64, 0.12);
+}
+
+.aws-city-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  display: block;
+}
+
+/* Suburbs Card */
+.aws-city-highlight {
+  font-weight: 700;
+  color: #243b53;
+  font-size: clamp(15px, 1vw, 17.5px);
+  line-height: 1.6;
+}
+
+.aws-suburbs-card {
+  background-color: #ffffff;
+  border: 1px solid var(--aws-border);
+  border-radius: 12px;
+  padding: clamp(24px, 2vw, 36px) clamp(28px, 2.5vw, 44px);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: clamp(24px, 2.5vw, 48px);
+  align-items: center;
+  box-shadow: 0 4px 18px rgba(5, 39, 64, 0.04);
+}
+
+.aws-suburbs-label h3 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--aws-navy-card);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.aws-suburbs-label p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #4a5568;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.aws-suburbs-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aws-suburbs-list.aws-suburbs-cols-5 {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px 14px;
+}
+
+.aws-suburbs-list.aws-suburbs-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 16px;
+}
+
+.aws-suburbs-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: clamp(13px, 0.88vw, 15px);
+  color: #334155;
+  white-space: nowrap;
+}
+
+.aws-suburbs-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--aws-cyan);
+  font-size: 16px;
+  line-height: 1;
+  top: 1px;
+}
+
+/* 7. Local Relationships Section */
+.aws-relationships {
+  padding-block: clamp(56px, 4.6vw, 90px);
+  background-color: #ffffff;
+}
+
+.aws-relationships-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(36px, 4.5vw, 84px);
+  align-items: center;
+}
+
+.aws-relationships-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(5, 39, 64, 0.12);
+}
+
+.aws-relationships-media img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  display: block;
+}
+
+.aws-relationships-copy h2 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(26px, 2.3vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--aws-navy-card);
+  margin-bottom: clamp(16px, 1.2vw, 22px);
+}
+
+.aws-relationships-copy p {
+  font-size: clamp(14px, 0.95vw, 17px);
+  line-height: 1.8;
+  color: var(--aws-text-muted);
+  margin-bottom: clamp(14px, 1vw, 20px);
+}
+
+/* 8. FAQ Section */
+.aws-faq {
+  background-color: var(--aws-bg-faq);
+  padding-block: clamp(56px, 4.6vw, 90px);
+}
+
+.aws-faq-grid {
+  display: grid;
+  grid-template-columns: 38% 58%;
+  gap: 4%;
+  align-items: start;
+}
+
+.aws-faq-copy h2 {
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(24px, 2.1vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--aws-navy-card);
+}
+
+.aws-faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aws-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--aws-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(5, 39, 64, 0.03);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.aws-faq-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(5, 39, 64, 0.06);
+}
+
+.aws-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(16px, 1.2vw, 22px) clamp(18px, 1.4vw, 26px);
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: var(--font-heading, Montserrat, sans-serif);
+  font-size: clamp(14px, 0.95vw, 17px);
+  font-weight: 700;
+  color: var(--aws-navy-card);
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.aws-faq-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  position: relative;
+  color: var(--aws-blue-primary);
+  transition: transform 0.25s ease;
+}
+
+.aws-faq-icon::before,
+.aws-faq-icon::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+/* Horizontal line */
+.aws-faq-icon::before {
+  top: 8px;
+  left: 2px;
+  width: 14px;
+  height: 2px;
+}
+
+/* Vertical line */
+.aws-faq-icon::after {
+  top: 2px;
+  left: 8px;
+  width: 2px;
+  height: 14px;
+}
+
+.aws-faq-item.is-open .aws-faq-icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.aws-faq-item.is-open .aws-faq-icon {
+  color: var(--aws-cyan);
+}
+
+.aws-faq-answer {
+  display: none;
+  padding: 0 clamp(18px, 1.4vw, 26px) clamp(18px, 1.4vw, 24px);
+  font-size: clamp(13px, 0.88vw, 15.5px);
+  line-height: 1.75;
+  color: var(--aws-text-muted);
+}
+
+.aws-faq-item.is-open .aws-faq-answer {
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (<= 1100px) */
+@media (max-width: 1100px) {
+  .aws-hero-content {
+    max-width: 62%;
+  }
+
+  .aws-stats-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 16px;
+  }
+
+  .aws-stat-item:nth-child(4) {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .aws-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aws-benefit-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 50%;
+  }
+
+  .aws-suburbs-card {
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+  }
+
+  .aws-suburbs-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .aws-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Tablets (<= 850px) */
+@media (max-width: 850px) {
+  .aws-hero {
+    min-height: auto;
+    padding: clamp(48px, 6vw, 70px) 0;
+    background-position: 70% center;
+  }
+
+  .aws-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(1, 24, 44, 0.96) 0%,
+      rgba(1, 24, 44, 0.88) 60%,
+      rgba(1, 24, 44, 0.6) 100%
+    );
+  }
+
+  .aws-hero-content {
+    max-width: 100%;
+  }
+
+  .aws-who-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aws-city-grid,
+  .aws-city-grid.reversed {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aws-city-grid.reversed .aws-city-media {
+    order: 0;
+  }
+
+  .aws-city-grid.reversed .aws-city-copy {
+    order: 1;
+  }
+
+  .aws-relationships-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .aws-suburbs-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .aws-suburbs-label h3 {
+    font-size: 22px;
+  }
+
+  .aws-suburbs-label p {
+    font-size: 16px;
+  }
+
+  .aws-suburbs-list,
+  .aws-suburbs-list.aws-suburbs-cols-5,
+  .aws-suburbs-list.aws-suburbs-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .aws-stats-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aws-stat-item {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* Mobile Devices (<= 580px) */
+@media (max-width: 580px) {
+  .aws-hero-title {
+    font-size: 32px;
+  }
+
+  .aws-hero-description {
+    font-size: 16px;
+  }
+
+  .aws-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aws-benefit-card:last-child {
+    max-width: 100%;
+  }
+
+  .aws-stats-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .aws-suburbs-label h3 {
+    font-size: 20px;
+  }
+
+  .aws-suburbs-label p {
+    font-size: 15px;
+  }
+
+  .aws-suburbs-list,
+  .aws-suburbs-list.aws-suburbs-cols-5,
+  .aws-suburbs-list.aws-suburbs-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aws-city-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

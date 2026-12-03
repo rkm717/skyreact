@@ -1,0 +1,1048 @@
+/* ==========================================================================
+   Reviews Page Styles - SkyView Technology
+   ========================================================================== */
+
+/* 1. Reviews Hero Section */
+.reviews-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(480px, 36vw, 650px);
+  display: flex;
+  align-items: center;
+  background: #01182e;
+  color: #fff;
+}
+.reviews-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.reviews-hero::after {
+  content: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(1, 24, 46, 0.96) 0%,
+    rgba(1, 24, 46, 0.88) 52%,
+    rgba(1, 24, 46, 0.68) 100%
+  );
+}
+.reviews-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+.reviews-hero-content {
+  max-width: 720px;
+  padding-block: clamp(48px, 4.5vw, 76px);
+}
+.reviews-hero-content h1 {
+  color: #fff;
+  font-size: clamp(34px, 3.2vw, 56px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 22px;
+  letter-spacing: -0.035em;
+}
+.reviews-hero-content h1 .color-cyan {
+  color: #009ff4;
+}
+.reviews-hero-content p {
+  color: #ffffff;
+  font-family: var(--font-body, "Open Sans", Arial, sans-serif);
+  font-size: clamp(17px, 1.31vw, 25px);
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+.reviews-hero-content p:last-of-type {
+  margin-bottom: 28px;
+}
+
+/* 2. Making IT Work the Way It Should Section */
+.making-it-section {
+  padding-block: var(--section-space);
+  background: #fff;
+}
+.making-it-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(36px, 4.5vw, 76px);
+  align-items: center;
+}
+.making-it-copy .eyebrow {
+  margin-bottom: 14px;
+  color: #006fdc;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.making-it-copy h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.making-it-copy p {
+  color: var(--color-body);
+  font-size: clamp(14px, 0.96vw, 16px);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.making-it-copy p:last-child {
+  margin-bottom: 0;
+}
+.making-it-media {
+  position: relative;
+}
+.making-it-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(5, 39, 64, 0.08);
+  object-fit: cover;
+  display: block;
+}
+
+/* 3. Testimonial Section Overrides for Reviews */
+.reviews-testimonials {
+  background: #f1f8fc;
+  padding-block: var(--section-space);
+}
+.reviews-testimonials .eyebrow {
+  margin-bottom: 12px;
+}
+.reviews-testimonials h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  margin-bottom: 12px;
+}
+.reviews-testimonials .section-subtitle {
+  color: #55697d;
+  font-size: clamp(14px, 1vw, 17px);
+  margin-bottom: 34px;
+}
+
+/* 4. The Outcomes We Focus On Section */
+.outcomes-section {
+  padding-block: var(--section-space);
+  background: #fff;
+}
+.outcomes-section .eyebrow {
+  margin-bottom: 12px;
+}
+.outcomes-section h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+  color: var(--color-navy);
+  margin-bottom: 14px;
+}
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+  margin-top: clamp(28px, 2.5vw, 44px);
+}
+.outcome-card {
+  background: #fff;
+  border: 1px solid #e1ebf4;
+  border-radius: 16px;
+  padding: 24px 20px 28px;
+  box-shadow: 0 2px 8px rgba(9, 39, 69, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.outcome-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(9, 39, 69, 0.08);
+}
+.outcome-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #edf6fd;
+  color: #0077ed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+.outcome-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.outcome-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #052740;
+  margin-bottom: 10px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.outcome-card p {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #55697d;
+  margin: 0;
+}
+
+/* 5. Let's Talk About Your IT Banner */
+.letstalk-section {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(430px, 31vw, 530px);
+  display: flex;
+  align-items: center;
+  background: #f3f8fd url("../assets/images/webp/lets-talk-image.webp") right center/cover no-repeat;
+}
+.letstalk-copy {
+  max-width: 580px;
+  padding-block: clamp(44px, 4vw, 64px);
+}
+.letstalk-copy h2 {
+  color: var(--color-navy);
+  font-size: clamp(28px, 2.5vw, 44px);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+.letstalk-copy p {
+  color: var(--color-body);
+  font-size: clamp(14px, 0.96vw, 16px);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.letstalk-copy .button {
+  margin-top: 14px;
+}
+
+/* 6. Mountain Support Section */
+.mountain-support-section {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(400px, 28vw, 490px);
+  display: flex;
+  align-items: center;
+  background: #011936 url("../assets/images/webp/mountain-climber-banner.webp") right center/cover no-repeat;
+  color: #fff;
+}
+.mountain-support-copy {
+  max-width: 680px;
+  padding-block: clamp(44px, 4vw, 64px);
+}
+.mountain-support-copy h2 {
+  color: #fff;
+  font-size: clamp(28px, 2.5vw, 44px);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+.mountain-support-copy p {
+  color: #d1e2f2;
+  font-size: clamp(14px, 0.96vw, 16px);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.mountain-support-copy .button {
+  margin-top: 16px;
+  gap: 12px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .outcomes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) {
+  .reviews-hero::after {
+    content: "";
+    background: linear-gradient(
+      90deg,
+      rgba(1, 24, 46, 0.98) 0%,
+      rgba(1, 24, 46, 0.94) 55%,
+      rgba(1, 24, 46, 0.88) 100%
+    );
+  }
+  .letstalk-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(243, 248, 253, 0.9) 0%,
+      rgba(243, 248, 253, 0.82) 58%,
+      rgba(243, 248, 253, 0.68) 100%
+    );
+  }
+  .mountain-support-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(1, 25, 54, 0.62) 0%,
+      rgba(1, 25, 54, 0.46) 58%,
+      rgba(1, 25, 54, 0.3) 100%
+    );
+  }
+  .mountain-support-copy h2,
+  .mountain-support-copy p {
+    text-shadow: 0 1px 3px rgba(1, 25, 54, 0.32);
+  }
+  .letstalk-section > .container,
+  .mountain-support-section > .container {
+    position: relative;
+    z-index: 1;
+  }
+  .letstalk-copy h2 {
+    color: var(--color-navy);
+  }
+  .letstalk-copy p {
+    color: var(--color-body);
+  }
+}
+@media (max-width: 900px) {
+  .reviews-hero::after {
+    content: "";
+    background: linear-gradient(
+      90deg,
+      rgba(1, 24, 46, 0.98) 0%,
+      rgba(1, 24, 46, 0.92) 55%,
+      rgba(1, 24, 46, 0.78) 100%
+    );
+  }
+  .making-it-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .making-it-media img {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .outcomes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .letstalk-section::before {
+    background: linear-gradient(
+      180deg,
+      rgba(243, 248, 253, 0.94) 0%,
+      rgba(243, 248, 253, 0.88) 64%,
+      rgba(243, 248, 253, 0.78) 100%
+    );
+  }
+  .mountain-support-section::before {
+    background: linear-gradient(
+      180deg,
+      rgba(1, 25, 54, 0.7) 0%,
+      rgba(1, 25, 54, 0.55) 58%,
+      rgba(1, 25, 54, 0.4) 100%
+    );
+  }
+  .reviews-hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(1, 24, 46, 0.98) 0%,
+      rgba(1, 24, 46, 0.94) 58%,
+      rgba(1, 24, 46, 0.78) 100%
+    );
+  }
+  .outcomes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reviews page refresh
+   -------------------------------------------------------------------------- */
+.reviews-page {
+  background: #fff;
+  color: var(--color-text);
+  --review-section-space: clamp(36px, 3vw, 52px);
+}
+
+.reviews-page .recognition-section,
+.reviews-page .making-it-section,
+.reviews-page .review-locations-section,
+.reviews-page .reviews-testimonials,
+.reviews-page .outcomes-section,
+.reviews-page .letstalk-section,
+.reviews-page .mountain-support-section,
+.reviews-page .insights-section,
+.reviews-page .consultation-section {
+  padding-block: var(--review-section-space) !important;
+}
+
+/* Recognition is a compact strip in the approved homepage rhythm. */
+.reviews-page .recognition-section {
+  padding-block: var(--space-compact) !important;
+}
+
+.reviews-page .reviews-hero {
+  min-height: clamp(500px, 40vw, 650px);
+  align-items: center;
+}
+
+.reviews-page .reviews-hero::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    rgba(1, 24, 46, 0.98) 0%,
+    rgba(1, 24, 46, 0.88) 42%,
+    rgba(1, 24, 46, 0.38) 76%,
+    rgba(1, 24, 46, 0.12) 100%
+  );
+}
+
+.reviews-page .reviews-hero-content {
+  max-width: 650px;
+  padding-block: clamp(72px, 8vw, 120px);
+}
+
+.reviews-page .reviews-hero-content h1 {
+  margin-bottom: 20px;
+  font-size: clamp(40px, 4.4vw, 72px);
+  line-height: 1.08;
+}
+
+.reviews-page .reviews-hero-content p {
+  max-width: 590px;
+  margin-bottom: 12px;
+  color: #e8f2fa;
+  font-size: clamp(16px, 1.05vw, 19px);
+  line-height: 1.7;
+}
+
+.reviews-page .reviews-hero-content p:last-of-type {
+  margin-bottom: 28px;
+}
+
+.reviews-page .recognition-section {
+  min-height: 0;
+  padding-block: clamp(42px, 4vw, 68px);
+  background: #fff;
+}
+
+.reviews-page .recognition-heading {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.reviews-page .recognition-heading h2,
+.reviews-page .making-it-copy h2,
+.reviews-page .reviews-testimonials h2,
+.reviews-page .outcomes-section h2 {
+  margin-bottom: 12px;
+  color: var(--color-navy);
+}
+
+.reviews-page .recognition-heading p,
+.reviews-page .reviews-source-note,
+.reviews-page .section-subtitle {
+  color: var(--color-body);
+  line-height: 1.65;
+}
+
+.reviews-page .recognition-logos {
+  min-height: 150px;
+  margin-top: 30px;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+.reviews-page .recognition-logos img {
+  max-width: 150px;
+  max-height: 92px;
+  object-fit: contain;
+}
+
+.reviews-page .recognition-logos .press-logo {
+  max-width: 230px;
+  max-height: 54px;
+}
+
+.reviews-page .recognition-link {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.reviews-page .recognition-link a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviews-page .making-it-section,
+.reviews-page .outcomes-section {
+  padding-block: clamp(58px, 6vw, 96px);
+}
+
+.reviews-page .making-it-section {
+  background: var(--color-pale, #f1f8fc);
+}
+
+.reviews-page .review-stats-section {
+  padding-top: clamp(28px, 3vw, 40px);
+  padding-bottom: 24px;
+  background: #fff;
+}
+
+.reviews-page .review-stats-section .stats-grid {
+  margin-top: 0;
+}
+
+.reviews-page .reviews-testimonials {
+  padding-top: 24px !important;
+}
+
+.reviews-page .making-it-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(380px, 1.08fr);
+  gap: clamp(42px, 7vw, 112px);
+  align-items: center;
+}
+
+.reviews-page .making-it-copy {
+  max-width: 620px;
+}
+
+.reviews-page .making-it-copy p {
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+.reviews-page .making-it-media img {
+  min-height: 360px;
+  object-fit: cover;
+  box-shadow: 0 20px 48px rgba(5, 39, 64, 0.14);
+}
+
+.reviews-page .review-locations-section {
+  padding-block: clamp(58px, 6vw, 96px);
+  background: #f1f8fc;
+}
+
+.reviews-page .review-locations-section h2,
+.reviews-page .review-locations-section .reviews-source-note {
+  max-width: 780px;
+}
+
+.reviews-page .review-locations-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.reviews-page .review-location-card {
+  min-height: 170px;
+  padding: 28px;
+  border: 1px solid #dceaf3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(5, 39, 64, 0.06);
+}
+
+.reviews-page .review-location-card::before {
+  content: "Google Reviews";
+  display: block;
+  margin-bottom: 18px;
+  color: #1685df;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reviews-page .review-location-card h3 {
+  margin-bottom: 8px;
+  color: var(--color-navy);
+}
+
+.reviews-page .review-location-card p {
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.reviews-page .clutch-review-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 28px;
+  align-items: center;
+  margin-top: 34px;
+  padding: clamp(26px, 3vw, 40px);
+  border: 1px solid #cfe2ee;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(5, 39, 64, 0.05);
+}
+
+.reviews-page .clutch-review-callout h3 {
+  max-width: 650px;
+  margin: 8px 0 10px;
+  color: var(--color-navy);
+}
+
+.reviews-page .clutch-review-callout p:not(.eyebrow) {
+  max-width: 680px;
+  color: var(--color-body);
+  line-height: 1.65;
+}
+
+.reviews-page .clutch-review-callout .button {
+  display: inline-flex;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.reviews-page .clutch-review-callout > img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  justify-self: end;
+}
+
+.reviews-page .reviews-testimonials {
+  padding-block: clamp(58px, 6vw, 96px);
+  background: #fff;
+}
+
+.reviews-page .reviews-testimonials .container > h2,
+.reviews-page .reviews-testimonials .container > .section-subtitle {
+  max-width: none;
+}
+
+.reviews-page .reviews-testimonials .section-subtitle {
+  margin-bottom: 34px;
+}
+
+.reviews-page .testimonial-carousel {
+  max-width: none;
+  margin-inline: auto;
+}
+
+.reviews-page .testimonial-carousel .testimonial-card {
+  min-height: 0;
+  padding: clamp(28px, 2vw, 39px) clamp(32px, 2.7vw, 52px);
+  border: 1px solid #dce7ef;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(5, 39, 64, 0.07);
+}
+
+.reviews-page .testimonial-carousel blockquote {
+  color: var(--color-navy);
+  font-size: clamp(17px, 1.29vw, 25px);
+  line-height: 1.48;
+  font-weight: 600;
+}
+
+.reviews-page .testimonial-carousel figcaption {
+  margin-top: 28px;
+}
+
+.reviews-page .outcomes-section {
+  background: #f1f8fc;
+}
+
+.reviews-page .outcomes-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.reviews-page .outcome-card {
+  min-height: 205px;
+  padding: 24px;
+  border-color: #dceaf3;
+  background: #fff;
+}
+
+.reviews-page .letstalk-section {
+  min-height: 0;
+  padding-block: clamp(62px, 7vw, 108px);
+  background-color: #fff;
+}
+
+.reviews-page .letstalk-copy {
+  max-width: 640px;
+  padding-block: 0;
+}
+
+.reviews-page .mountain-support-section {
+  min-height: 0;
+  padding-block: clamp(64px, 7vw, 108px);
+}
+
+.reviews-page .mountain-support-copy {
+  padding-block: 0;
+}
+
+@media (max-width: 900px) {
+  .reviews-page .making-it-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-page .making-it-copy {
+    max-width: 720px;
+  }
+
+  .reviews-page .review-locations-grid,
+  .reviews-page .outcomes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .reviews-page .reviews-hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(1, 24, 46, 0.94) 0%,
+      rgba(1, 24, 46, 0.84) 58%,
+      rgba(1, 24, 46, 0.7) 100%
+    );
+  }
+
+  .reviews-page .reviews-hero-content {
+    padding-block: 64px;
+  }
+
+  .reviews-page .recognition-logos,
+  .reviews-page .review-locations-grid,
+  .reviews-page .outcomes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-page .recognition-logos {
+    min-height: 0;
+  }
+
+  .reviews-page .recognition-logos img,
+  .reviews-page .recognition-logos .press-logo {
+    max-width: 180px;
+  }
+
+  .reviews-page .making-it-media img {
+    min-height: 260px;
+  }
+
+  .reviews-page .clutch-review-callout {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-page .clutch-review-callout > img {
+    justify-self: start;
+    width: 110px;
+    height: 110px;
+  }
+}
+
+/* Google-style review cards: content is ready for API data to replace later. */
+.reviews-page .review-location-card {
+  min-height: 250px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid #d9e4ed;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(5, 39, 64, 0.07);
+}
+
+.reviews-page .review-location-card::before {
+  display: none;
+}
+
+.reviews-page .google-review-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-page .google-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #dce5ec;
+  border-radius: 50%;
+  color: #4285f4;
+  font: 700 22px Arial, sans-serif;
+}
+
+.reviews-page .google-review-header div {
+  display: grid;
+  gap: 2px;
+}
+
+.reviews-page .google-review-header strong {
+  color: var(--color-navy);
+  font-size: 15px;
+}
+
+.reviews-page .google-review-header span:not(.google-mark):not(.google-review-menu) {
+  color: #71849a;
+  font-size: 13px;
+}
+
+.reviews-page .google-review-menu {
+  margin-left: auto;
+  color: #8091a1;
+  letter-spacing: 2px;
+}
+
+.reviews-page .google-review-rating {
+  color: #f4b400;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.reviews-page .google-review-rating span {
+  margin-left: 8px;
+  color: #52677d;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.reviews-page .google-review-text {
+  flex: 1;
+  margin: 0;
+  color: #415b73;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.reviews-page .review-location-card footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f4;
+}
+
+.reviews-page .review-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f1fb;
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.reviews-page .review-location-card footer > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.reviews-page .review-location-card footer strong {
+  color: var(--color-navy);
+  font-size: 13px;
+}
+
+.reviews-page .review-location-card footer small {
+  color: #7a8da0;
+  font-size: 12px;
+}
+
+.reviews-page .review-location-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 24px;
+  flex-wrap: wrap;
+}
+
+.reviews-page .review-location-tab {
+  border: 1px solid #cbd8e4;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-navy);
+  cursor: pointer;
+  padding: 11px 22px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.reviews-page .review-location-tab.is-active,
+.reviews-page .review-location-tab:hover,
+.reviews-page .review-location-tab:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.reviews-page .review-location-panel[hidden],
+.reviews-page .review-locations-section > .container > .review-locations-grid {
+  display: none !important;
+}
+
+.reviews-page .review-location-panel .review-locations-grid {
+  margin-bottom: 0;
+}
+
+.reviews-page .review-location-empty {
+  padding: 48px 24px;
+  border: 1px solid #dce6ef;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.reviews-page .review-location-empty h3 {
+  margin: 0 0 8px;
+  color: var(--color-navy);
+}
+
+.reviews-page .review-location-empty p {
+  margin: 0;
+  color: #52677d;
+}
+
+.reviews-page .review-source-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .reviews-page .review-location-card {
+    min-height: 220px;
+  }
+}
+
+/* Keep every Reviews page section on the same project-wide rhythm. */
+.reviews-page .recognition-section,
+.reviews-page .making-it-section,
+.reviews-page .review-locations-section,
+.reviews-page .reviews-testimonials,
+.reviews-page .outcomes-section,
+.reviews-page .letstalk-section,
+.reviews-page .mountain-support-section,
+.reviews-page .insights-section,
+.reviews-page .consultation-section {
+  padding-block: var(--review-section-space) !important;
+}
+
+/* Keep the Reviews awards band identical to the compact service-page strip. */
+.reviews-page .recognition-section {
+  min-height: 0;
+  padding-block: var(--space-compact) !important;
+}
+
+.reviews-page .recognition-logos {
+  margin-top: var(--space-compact) !important;
+}
+
+/* Match the service-page awards typography exactly. */
+.reviews-page .recognition-heading h2 {
+  font-size: clamp(19px, 1.43vw, 27px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reviews-page .recognition-heading p {
+  font-size: clamp(12px, 0.96vw, 18px);
+  margin-top: 2px;
+}
+
+/* Use the same logo rhythm and proportions as the service-page awards strip. */
+.reviews-page .recognition-logos {
+  gap: 25px;
+}
+
+.reviews-page .recognition-logos img {
+  max-width: none;
+  max-height: none;
+}
+
+.reviews-page .recognition-logos .press-logo {
+  width: 19%;
+  max-height: 72px;
+}
+
+.reviews-page .recognition-logos .fox-logo {
+  width: 8.1%;
+}
+
+.reviews-page .recognition-logos .award-logo {
+  width: 6.45%;
+}
+
+.reviews-page .recognition-logos .clutch-logo {
+  width: 9.1%;
+}
+
+.reviews-page .recognition-logos .tribune-logo {
+  width: 18%;
+}
+
+@media (max-width: 780px) {
+  .reviews-page .recognition-logos {
+    gap: 18px;
+  }
+
+  .reviews-page .recognition-logos .press-logo {
+    width: 25%;
+  }
+
+  .reviews-page .recognition-logos .fox-logo {
+    width: 10%;
+  }
+
+  .reviews-page .recognition-logos .award-logo {
+    width: 8%;
+  }
+
+  .reviews-page .recognition-logos .clutch-logo {
+    width: 12%;
+  }
+
+  .reviews-page .recognition-logos .tribune-logo {
+    width: 25%;
+  }
+}
+
+@media (max-width: 520px) {
+  .reviews-page .recognition-logos {
+    gap: 22px 25px;
+  }
+
+  .reviews-page .recognition-logos .press-logo {
+    width: 36%;
+  }
+
+  .reviews-page .recognition-logos .fox-logo {
+    width: 17%;
+  }
+
+  .reviews-page .recognition-logos .award-logo {
+    width: 13%;
+  }
+
+  .reviews-page .recognition-logos .clutch-logo {
+    width: 18%;
+  }
+
+  .reviews-page .recognition-logos .tribune-logo {
+    width: 36%;
+  }
+}

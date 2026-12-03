@@ -1,0 +1,362 @@
+{
+  "site": {
+    "contact": {
+      "phoneDisplay": "(877) 818-3247",
+      "phoneHref": "tel:+18778183247",
+      "email": "info@skyviewtechnology.com"
+    },
+    "social": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/skyviewtechnologyIT/",
+        "text": "f"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/skyviewtechnology/",
+        "text": "in"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/skyviewIT",
+        "text": "X"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@skyviewtechnology8351",
+        "icon": "youtube"
+      }
+    ],
+    "logo": "%UPLOADS%/images/logo.webp",
+    "footerLogo": "%UPLOADS%/images/footer-logo.webp",
+    "footerAbout": "Managed IT services engineered with meticulous care to protect local businesses across Charlotte, Charleston, and Chicago.",
+    "hotlineLabel": "Priority Helpline:",
+    "copyright": "Skyview Technology, Inc. All rights reserved.",
+    "headerCta": {
+      "label": "Get in Touch",
+      "to": "/get-a-quote"
+    }
+  },
+  "navigation": {
+    "servicesMenu": [
+      {
+        "label": "IT Services",
+        "to": "/it-help-desk",
+        "children": [
+          {
+            "label": "IT Help Desk Services",
+            "to": "/it-help-desk"
+          },
+          {
+            "label": "Work From Home Support",
+            "to": "/work-from-home-support"
+          },
+          {
+            "label": "Managed IT Services",
+            "to": "/managed-it-services"
+          },
+          {
+            "label": "Co-Managed IT Services",
+            "to": "/co-managed-it-services"
+          },
+          {
+            "label": "Network Monitoring and Management",
+            "to": "/network-monitoring-and-management"
+          },
+          {
+            "label": "Backup and Disaster Recovery",
+            "to": "/backup-and-disaster-recovery-services"
+          },
+          {
+            "label": "Vendor Management",
+            "to": "/vendor-management"
+          }
+        ]
+      },
+      {
+        "label": "Cybersecurity",
+        "to": "/cybersecurity",
+        "children": [
+          {
+            "label": "Cybersecurity",
+            "to": "/cybersecurity"
+          },
+          {
+            "label": "IT & Cybersecurity Compliance Services",
+            "to": "/compliance-services"
+          }
+        ]
+      },
+      {
+        "label": "IT Consulting & Strategy",
+        "to": "/it-projects",
+        "children": [
+          {
+            "label": "IT Projects",
+            "to": "/it-projects"
+          },
+          {
+            "label": "CTO and Strategic IT Consulting",
+            "to": "/cto-and-strategic-it-consulting"
+          },
+          {
+            "label": "vCIO Services",
+            "to": "/vcio-services"
+          }
+        ]
+      },
+      {
+        "label": "Cloud Computing Services",
+        "to": "/cloud-services"
+      },
+      {
+        "label": "Proactive Technology Assessments",
+        "to": "/proactive-technology-assessments"
+      }
+    ],
+    "mainLinks": [
+      {
+        "label": "About",
+        "to": "/about-us"
+      },
+      {
+        "label": "Reviews",
+        "to": "/reviews"
+      },
+      {
+        "label": "Blog",
+        "to": "/blog"
+      }
+    ],
+    "footerServiceLinks": [
+      {
+        "label": "IT Help Desk Support",
+        "to": "/it-help-desk"
+      },
+      {
+        "label": "Charlotte IT Support",
+        "to": "/charlotte"
+      },
+      {
+        "label": "Charleston IT Support",
+        "to": "/charleston"
+      },
+      {
+        "label": "Chicago Managed IT",
+        "to": "/chicago"
+      },
+      {
+        "label": "Managed IT Services",
+        "to": "/managed-it-services"
+      },
+      {
+        "label": "Cybersecurity",
+        "to": "/cybersecurity"
+      },
+      {
+        "label": "Compliance Services",
+        "to": "/compliance-services"
+      }
+    ],
+    "footerCompanyLinks": [
+      {
+        "label": "About Us",
+        "to": "/about-us"
+      },
+      {
+        "label": "Reviews",
+        "to": "/reviews"
+      },
+      {
+        "label": "Careers",
+        "to": "/job-application"
+      },
+      {
+        "label": "Blog",
+        "to": "/blog"
+      }
+    ],
+    "footerLegalLinks": [
+      {
+        "label": "Privacy Policy",
+        "to": "/privacy-policy"
+      },
+      {
+        "label": "Terms of Service",
+        "to": "/terms-conditions"
+      },
+      {
+        "label": "Tech Tips",
+        "to": "/blog"
+      },
+      {
+        "label": "Areas We Serve",
+        "to": "/area-we-serve"
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "state": "Illinois",
+      "stateCode": "il",
+      "x": 618,
+      "y": 218,
+      "to": "/chicago"
+    },
+    {
+      "id": "charlotte",
+      "name": "Charlotte",
+      "state": "North Carolina",
+      "stateCode": "nc",
+      "x": 752,
+      "y": 352,
+      "to": "/charlotte"
+    },
+    {
+      "id": "charleston",
+      "name": "Charleston",
+      "state": "South Carolina",
+      "stateCode": "sc",
+      "x": 788,
+      "y": 398,
+      "to": "/charleston"
+    }
+  ],
+  "testimonials": {
+    "eyebrow": "Client Success",
+    "title": "Listen to what our clients have to say.",
+    "subtitle": "Technology promises are easy to make. Long-term relationships are harder to earn.",
+    "items": [
+      {
+        "name": "Gary A.",
+        "photo": "%UPLOADS%/images/optimized/client-gary-latest.webp",
+        "quote": "“With limited internal IT capabilities, we count on Skyview to keep us up and running. Response time is impeccable. Skyview provides reliable and well-planned solutions. Choose Skyview for a dependable, highly competent firm for your IT solutions.”"
+      },
+      {
+        "name": "Marion A.",
+        "photo": "%UPLOADS%/images/optimized/client-marion-latest.webp",
+        "quote": "“It is a pleasure and a relief knowing that I can rely on Skyview 100%. Availability and dedication put forth for clients is immeasurable! Always a consistent level of performance from highly qualified technicians, an absolute understanding of our unique network and the ability to find ways to solve all requests quickly.”"
+      },
+      {
+        "name": "Vernon K.",
+        "photo": "%UPLOADS%/images/optimized/client-vernon-latest.webp",
+        "quote": "“Their attentiveness, diligence and personal dedication has always been reliable. The CEO of the company, with no hesitation, makes time for his clients to visit or happily discuss any issues and oversees projects personally. It is always a pleasure and a relief knowing that I can rely on them 100% for every IT issue that may arise.”"
+      },
+      {
+        "name": "Dennis T.",
+        "photo": "%UPLOADS%/images/optimized/client-robert-latest.webp",
+        "quote": "“While serving as the CEO of a small business, we had the opportunity to utilize the services of SkyView Technology. Michael and his entire team of IT experts were fantastic. They made suggestions and recommendations that saved us hundreds of thousands of dollars.”"
+      },
+      {
+        "name": "Robert B.",
+        "photo": "%UPLOADS%/images/optimized/client-dennis-latest.webp",
+        "quote": "“We are running smoothly because of the service we receive. I don’t need to worry about something going wrong because SkyView has awareness of our company and knows what is going on with our system daily.”"
+      }
+    ]
+  },
+  "consultation": {
+    "eyebrow": "Let’s Talk",
+    "titleLines": [
+      "Make IT one less thing",
+      "to worry about."
+    ],
+    "text": "Tell us what’s on your mind. We’ll help you understand the right next steps—without a sales script or unnecessary jargon.",
+    "formTitle": "Schedule a Consultation",
+    "formText": "Take the first step toward a more reliable, secure and strategic IT environment.",
+    "button": "Book My Consultation"
+  },
+  "home": {
+    "citySlides": [
+      {
+        "id": "charlotte",
+        "name": "Charlotte",
+        "image": "%UPLOADS%/images/optimized/slider-charlotte.webp",
+        "alt": "Charlotte skyline - Local Roots. A Wider Reach.",
+        "width": 744,
+        "height": 493
+      },
+      {
+        "id": "charleston",
+        "name": "Charleston",
+        "image": "%UPLOADS%/images/optimized/slider-charleston.webp",
+        "alt": "Charleston waterfront - Local Roots. A Wider Reach.",
+        "width": 743,
+        "height": 493
+      },
+      {
+        "id": "chicago",
+        "name": "Chicago",
+        "image": "%UPLOADS%/images/optimized/slider-chicago.webp",
+        "alt": "Chicago skyline - Local Roots. A Wider Reach.",
+        "width": 743,
+        "height": 492
+      },
+      {
+        "id": "and-beyond",
+        "name": "And Beyond",
+        "image": "%UPLOADS%/images/optimized/slider-and-beyond.webp",
+        "alt": "SkyView national reach and beyond - Local Roots. A Wider Reach.",
+        "width": 743,
+        "height": 492
+      }
+    ]
+  },
+  "blog": {
+    "primaryCategories": [
+      "AI",
+      "Cyber Security",
+      "Cloud Computing",
+      "IT Support",
+      "IT Strategy",
+      "Managed IT Services",
+      "Network Security",
+      "Technology & Security"
+    ],
+    "moreCategories": [
+      "Business Continuity",
+      "Business Technology",
+      "Data Security",
+      "Digital Transformation",
+      "Digital Workspace",
+      "Disaster Recovery",
+      "Email Security",
+      "IT Budgeting",
+      "IT Companies",
+      "IT Consulting",
+      "IT Management",
+      "IT Security",
+      "IT Support | Chicago",
+      "Machine Learning",
+      "Managed IT Services | Charleston",
+      "Managed IT Services | Charlotte",
+      "Microsoft 365",
+      "Outsourced IT Support",
+      "Security Awareness"
+    ],
+    "author": {
+      "name": "Michael Camodeca",
+      "photo": "%UPLOADS%/images/webp/author-michael-camodeca.webp",
+      "bio": "A successful entrepreneur, devoted family man, and University of Iowa graduate with three children. He founded SkyView Technology in 2001 to support small and mid-sized businesses, and has since grown it into a nationwide provider while launching multiple ventures. His experience spans IT engineering, AI consulting, teaching engineering and entrepreneurship, and serving as a vCIO (virtual Chief Information Officer).",
+      "linkedin": "https://www.linkedin.com/in/michaelcamodeca/"
+    },
+    "helpCopy": [
+      "Whether you need immediate help or want to discuss a long-term IT strategy, we’re here to help.",
+      "Complete the form below to schedule an introductory phone call."
+    ],
+    "recentCount": 5,
+    "shareBaseUrl": "https://skyviewtechnology.com/blog/",
+    "heroImage": "%UPLOADS%/images/webp/blogbanner.webp",
+    "cta": {
+      "titleLines": [
+        "A Stronger Future",
+        "Starts with the Right Partner"
+      ],
+      "text": "Let’s talk about how SkyView Technology can help you move forward with\nconfidence.",
+      "buttonLabel": "Contact Us Today",
+      "buttonLink": "/appointment",
+      "image": "%UPLOADS%/images/webp/reference.webp"
+    }
+  }
+}

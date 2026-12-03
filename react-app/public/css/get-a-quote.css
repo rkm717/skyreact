@@ -1,0 +1,495 @@
+/* ==========================================================================
+   SkyView Technology — Get a Quote Page Stylesheet
+   Dedicated styles for:
+   1. Get a Quote Hero
+   2. Choose a Service Grid
+   3. How Can We Help Contact Bar
+   Reuses existing shared styles from style.css, locations.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Get a Quote Hero Section
+   -------------------------------------------------------------------------- */
+.quote-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 38rem;
+  background: #01182e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.quote-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: -2;
+}
+
+.quote-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #01182e 30%,
+    rgba(1, 24, 46, 0.82) 48%,
+    rgba(1, 24, 46, 0.45) 62%,
+    rgba(1, 24, 46, 0.1) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.quote-hero-inner {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.quote-hero-content {
+  max-width: 37rem;
+}
+
+.quote-hero-title {
+  font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.5rem;
+  color: #ffffff;
+}
+
+.quote-hero-title .quote-accent {
+  color: #34b8ec;
+}
+
+.quote-hero-desc {
+  font-family: var(--font-body, "Open Sans", Arial, sans-serif);
+  font-size: clamp(17px, 1.31vw, 25px);
+  line-height: 1.45;
+  color: #ffffff;
+  margin: 0;
+  max-width: 38rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Choose a Service Section
+   -------------------------------------------------------------------------- */
+.choose-service-section {
+  padding-block: 4rem;
+  background: #ffffff;
+}
+
+.choose-service-header {
+  margin-bottom: 3.25rem;
+}
+
+.choose-service-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+  margin: 0 0 0.65rem;
+}
+
+.choose-service-title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #01182e;
+  margin: 0 0 0.85rem;
+}
+
+.choose-service-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 46rem;
+  margin: 0;
+}
+
+/* 2x2 Service Cards Grid */
+.service-quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.service-quote-card {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: #01223f;
+  border-radius: 1.125rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 12px 30px -8px rgba(1, 24, 46, 0.12),
+    0 4px 10px -4px rgba(1, 24, 46, 0.06);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
+  min-height: 16.5rem;
+}
+
+.service-quote-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 36px -10px rgba(1, 24, 46, 0.22),
+    0 6px 16px -4px rgba(1, 24, 46, 0.1);
+  border-color: rgba(52, 184, 236, 0.35);
+}
+
+.service-quote-body {
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: center;
+  background: linear-gradient(135deg, #032545 0%, #011a33 100%);
+}
+
+.service-quote-icon-badge {
+  width: 3.25rem;
+  height: 3.25rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.service-quote-card:hover .service-quote-icon-badge {
+  transform: scale(1.06);
+}
+
+.service-quote-icon-badge svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: #0284c7;
+  stroke: #0284c7;
+}
+
+.service-quote-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.65rem;
+  line-height: 1.25;
+}
+
+.service-quote-text {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin: 0 0 1.35rem;
+  max-width: 17rem;
+}
+
+.service-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: #0284c7;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.service-quote-btn:hover {
+  background: #f0f8ff;
+  color: #005a96;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.service-quote-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+  transition: transform 0.2s ease;
+}
+
+.service-quote-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.service-quote-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #01182e;
+}
+
+.service-quote-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-quote-card:hover .service-quote-media img {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   3. How Can We Help Section
+   -------------------------------------------------------------------------- */
+.how-help-section {
+  background: #ebf4fd;
+  padding-block: 3.5rem;
+  border-top: 1px solid #d9eaf7;
+}
+
+.how-help-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.how-help-copy {
+  max-width: 34rem;
+}
+
+.how-help-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+  margin: 0 0 0.45rem;
+}
+
+.how-help-title {
+  font-size: clamp(2rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #01182e;
+  margin: 0 0 0.65rem;
+}
+
+.how-help-desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.how-help-divider {
+  width: 1px;
+  height: 5.25rem;
+  background: #cfe1f0;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-right: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.how-help-contacts {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(2.5rem, 4.5vw, 5rem);
+  flex-shrink: 0;
+}
+
+.contact-method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.contact-icon-circle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(2, 24, 46, 0.08);
+  margin-bottom: 0.55rem;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.contact-method:hover .contact-icon-circle {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2, 24, 46, 0.14);
+}
+
+.contact-icon-circle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #0284c7;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.contact-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #01182e;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.contact-value {
+  font-size: 0.8125rem;
+  color: #556987;
+  font-weight: 500;
+  margin: 0;
+  transition: color 0.2s ease;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.contact-method:hover .contact-value {
+  color: #0284c7;
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .how-help-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.25rem;
+  }
+
+  .how-help-divider {
+    display: none;
+  }
+
+  .how-help-contacts {
+    gap: 3.5rem;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .service-quote-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .service-quote-card {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .quote-hero-inner {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .choose-service-section {
+    padding-block: 4rem 4.5rem;
+  }
+
+  .how-help-section {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .quote-hero {
+    min-height: 28rem;
+  }
+
+  .quote-hero-inner {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .quote-hero-title {
+    font-size: 2.35rem;
+  }
+
+  .quote-hero-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .choose-service-header {
+    margin-bottom: 2rem;
+  }
+
+  .choose-service-title {
+    font-size: 1.85rem;
+  }
+
+  .choose-service-intro {
+    font-size: 0.95rem;
+  }
+
+  .service-quote-card {
+    grid-template-columns: 1fr;
+  }
+
+  .service-quote-media {
+    height: 13rem;
+    order: -1;
+  }
+
+  .service-quote-body {
+    padding: 1.85rem 1.5rem 2rem;
+  }
+
+  .how-help-contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .contact-method {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 1rem;
+  }
+
+  .contact-icon-circle {
+    margin-bottom: 0;
+  }
+
+  .contact-info {
+    align-items: flex-start;
+  }
+}
