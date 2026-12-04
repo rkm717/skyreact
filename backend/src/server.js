@@ -6,6 +6,12 @@ const { pool } = require('./db');
 const { HttpError } = require('./util');
 
 const app = express();
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "SkyView Backend API is running!"
+  });
+});
 app.disable('x-powered-by');
 app.set('trust proxy', 'loopback');
 
